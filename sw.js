@@ -1,5 +1,5 @@
 const CACHE_PREFIX='icar-claw-v3-';
-const CACHE='icar-claw-v3-20261019-kimi7';
+const CACHE='icar-claw-v3-20261221-kimi8';
 const ASSETS=["./", "./index.html", "./manifest.webmanifest", "./assets/icon.svg", "./assets/home-motion.css?v=14.8", "./assets/home-motion.js?v=14.8", "./assets/v3.css", "./assets/v3-polish.css?v=3.2", "./assets/brand/pavilion-v31.png", "./assets/v3.js", "./assets/scenes-v3.js", "./assets/brand/v25-cutout.png", "./assets/brand/pavilion-min.png", "./assets/brand/卡基狗.png"];
 const APP_URLS=new Set(ASSETS.map(path=>new URL(path,self.registration.scope).href));
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));

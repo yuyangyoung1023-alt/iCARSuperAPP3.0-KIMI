@@ -41,9 +41,9 @@ window.ICAR_CATALOG = {
       "legacySkill": "目的地发现与精准到达",
       "icon": "route",
       "video": "assets/videos/AI停车位置记忆.mp4",
-      "poster": "assets/covers/find-car.png",
+      "poster": "assets/covers/find-car.webp",
       "intents": [],
-      "cover": "assets/covers/find-car.png"
+      "cover": "assets/covers/find-car.webp"
     },
     {
       "category": "smart",
@@ -54,9 +54,9 @@ window.ICAR_CATALOG = {
       "legacySkill": "停车缴费",
       "icon": "parking",
       "video": "assets/videos/停车扫码支付.mp4",
-      "poster": "assets/covers/parking-pay.png",
+      "poster": "assets/covers/parking-pay.webp",
       "intents": [],
-      "cover": "assets/covers/parking-pay.png"
+      "cover": "assets/covers/parking-pay.webp"
     },
     {
       "category": "smart",
@@ -67,9 +67,9 @@ window.ICAR_CATALOG = {
       "legacySkill": "Claw 全能助手",
       "icon": "shield",
       "video": "assets/videos/哨兵PLUS.mp4",
-      "poster": "assets/covers/sentry.png",
+      "poster": "assets/covers/sentry.webp",
       "intents": [],
-      "cover": "assets/covers/sentry.png"
+      "cover": "assets/covers/sentry.webp"
     },
     {
       "category": "smart",
@@ -80,9 +80,9 @@ window.ICAR_CATALOG = {
       "legacySkill": "Claw 全能助手",
       "icon": "sparkles",
       "video": "",
-      "poster": "assets/covers/automation.png",
+      "poster": "assets/covers/automation.webp",
       "intents": [],
-      "cover": "assets/covers/app-master.png"
+      "cover": "assets/covers/app-master.webp"
     },
     {
       "category": "smart",
@@ -93,9 +93,9 @@ window.ICAR_CATALOG = {
       "legacySkill": "Claw 全能助手",
       "icon": "sparkles",
       "video": "",
-      "poster": "assets/covers/automation.png",
+      "poster": "assets/covers/automation.webp",
       "intents": [],
-      "cover": "assets/covers/scene-master.png"
+      "cover": "assets/covers/scene-master.webp"
     },
     {
       "category": "smart",
@@ -106,7 +106,7 @@ window.ICAR_CATALOG = {
       "legacySkill": "Claw 全能助手",
       "icon": "shield",
       "video": "",
-      "poster": "assets/covers/child.png",
+      "poster": "assets/covers/child.webp",
       "intents": [],
       "automation": {
         "trigger": "离车锁车后检测到车内儿童",
@@ -120,7 +120,7 @@ window.ICAR_CATALOG = {
         "triggerType": "车辆状态",
         "legacyId": null
       },
-      "cover": "assets/covers/child.png"
+      "cover": "assets/covers/child.webp"
     },
     {
       "category": "smart",
@@ -131,7 +131,7 @@ window.ICAR_CATALOG = {
       "legacySkill": "感受类控车",
       "icon": "wind",
       "video": "",
-      "poster": "assets/covers/rain.png",
+      "poster": "assets/covers/rain.webp",
       "intents": [],
       "automation": {
         "trigger": "检测到雨雾或玻璃起雾影响视野",
@@ -145,7 +145,7 @@ window.ICAR_CATALOG = {
         "triggerType": "环境感知",
         "legacyId": "preset_visibility"
       },
-      "cover": "assets/covers/visibility.png"
+      "cover": "assets/covers/visibility.webp"
     },
     {
       "category": "smart",
@@ -156,7 +156,7 @@ window.ICAR_CATALOG = {
       "legacySkill": "Claw 全能助手",
       "icon": "shield",
       "video": "",
-      "poster": "assets/covers/cabin.png",
+      "poster": "assets/covers/cabin.webp",
       "intents": [],
       "automation": {
         "trigger": "DMS检测到驾驶疲劳",
@@ -172,7 +172,7 @@ window.ICAR_CATALOG = {
         "triggerType": "环境感知",
         "legacyId": "table_driver_guard"
       },
-      "cover": "assets/covers/fatigue.png"
+      "cover": "assets/covers/fatigue.webp"
     },
     {
       "category": "smart",
@@ -183,7 +183,7 @@ window.ICAR_CATALOG = {
       "legacySkill": "Claw 全能助手",
       "icon": "user",
       "video": "",
-      "poster": "assets/covers/child.png",
+      "poster": "assets/covers/child.webp",
       "intents": [],
       "automation": {
         "trigger": "检测到儿童危险乘车行为",
@@ -197,7 +197,7 @@ window.ICAR_CATALOG = {
         "triggerType": "环境感知",
         "legacyId": null
       },
-      "cover": "assets/covers/child-risk.png"
+      "cover": "assets/covers/child-risk.webp"
     },
     {
       "category": "smart",
@@ -208,7 +208,7 @@ window.ICAR_CATALOG = {
       "legacySkill": "Claw 全能助手",
       "icon": "shield",
       "video": "",
-      "poster": "assets/covers/pet.png",
+      "poster": "assets/covers/pet.webp",
       "intents": [],
       "automation": {
         "trigger": "离车锁车后检测到车内宠物",
@@ -223,7 +223,7 @@ window.ICAR_CATALOG = {
         "triggerType": "车辆状态",
         "legacyId": null
       },
-      "cover": "assets/covers/pet.png"
+      "cover": "assets/covers/pet.webp"
     },
     {
       "category": "smart",
@@ -234,7 +234,7 @@ window.ICAR_CATALOG = {
       "legacySkill": "Claw 全能助手",
       "icon": "search",
       "video": "",
-      "poster": "assets/covers/belongings.png",
+      "poster": "assets/covers/belongings.webp",
       "intents": [],
       "automation": {
         "trigger": "乘员下车时检测到遗落物品",
@@ -248,7 +248,7 @@ window.ICAR_CATALOG = {
         "triggerType": "车辆状态",
         "legacyId": "table_leave_guard"
       },
-      "cover": "assets/covers/item-left.png"
+      "cover": "assets/covers/item-left.webp"
     },
     {
       "category": "smart",
@@ -259,7 +259,7 @@ window.ICAR_CATALOG = {
       "legacySkill": "常用地直达",
       "icon": "route",
       "video": "",
-      "poster": "assets/covers/route.png",
+      "poster": "assets/covers/route.webp",
       "intents": [],
       "automation": {
         "trigger": "工作日早上上车时",
@@ -275,7 +275,7 @@ window.ICAR_CATALOG = {
         "triggerType": "时间",
         "legacyId": null
       },
-      "cover": "assets/covers/commute.png"
+      "cover": "assets/covers/commute.webp"
     },
     {
       "category": "smart",
@@ -286,7 +286,7 @@ window.ICAR_CATALOG = {
       "legacySkill": "Claw 全能助手",
       "icon": "memory",
       "video": "",
-      "poster": "assets/covers/cabin.png",
+      "poster": "assets/covers/cabin.webp",
       "intents": [],
       "automation": {
         "trigger": "上车且身份匹配成功",
@@ -303,7 +303,7 @@ window.ICAR_CATALOG = {
         "triggerType": "车辆状态",
         "legacyId": "preset_memory_welcome"
       },
-      "cover": "assets/covers/welcome.png"
+      "cover": "assets/covers/welcome.webp"
     },
     {
       "category": "smart",
@@ -314,7 +314,7 @@ window.ICAR_CATALOG = {
       "legacySkill": "新闻播报",
       "icon": "media",
       "video": "",
-      "poster": "assets/covers/news.png",
+      "poster": "assets/covers/news.webp",
       "intents": [],
       "automation": {
         "trigger": "已配置的通勤时间与上车场景",
@@ -329,7 +329,7 @@ window.ICAR_CATALOG = {
         "triggerType": "时间",
         "legacyId": "table_media_supply"
       },
-      "cover": "assets/covers/content.png"
+      "cover": "assets/covers/content.webp"
     },
     {
       "category": "smart",
@@ -340,7 +340,7 @@ window.ICAR_CATALOG = {
       "legacySkill": "目的地发现与精准到达",
       "icon": "route",
       "video": "",
-      "poster": "assets/covers/route.png",
+      "poster": "assets/covers/route.webp",
       "intents": [],
       "automation": {
         "trigger": "导航路线即将经过景区或地标",
@@ -355,7 +355,7 @@ window.ICAR_CATALOG = {
         "triggerType": "地点",
         "legacyId": "preset_scenic"
       },
-      "cover": "assets/covers/scenic.png"
+      "cover": "assets/covers/scenic.webp"
     },
     {
       "category": "fun",
@@ -366,9 +366,9 @@ window.ICAR_CATALOG = {
       "legacySkill": "测测",
       "icon": "zodiac",
       "video": "",
-      "poster": "assets/covers/fortune.png",
+      "poster": "assets/covers/fortune.webp",
       "intents": [],
-      "cover": "assets/covers/fortune.png"
+      "cover": "assets/covers/fortune.webp"
     },
     {
       "category": "fun",
@@ -379,9 +379,9 @@ window.ICAR_CATALOG = {
       "legacySkill": "Claw 全能助手",
       "icon": "user",
       "video": "",
-      "poster": "assets/covers/conversation.png",
+      "poster": "assets/covers/conversation.webp",
       "intents": [],
-      "cover": "assets/covers/conversation.png"
+      "cover": "assets/covers/conversation.webp"
     },
     {
       "category": "fun",
@@ -392,9 +392,9 @@ window.ICAR_CATALOG = {
       "legacySkill": "Claw 全能助手",
       "icon": "book",
       "video": "",
-      "poster": "assets/covers/knowledge.png",
+      "poster": "assets/covers/knowledge.webp",
       "intents": [],
-      "cover": "assets/covers/encyclopedia.png"
+      "cover": "assets/covers/encyclopedia.webp"
     },
     {
       "category": "fun",
@@ -405,9 +405,9 @@ window.ICAR_CATALOG = {
       "legacySkill": "Claw 全能助手",
       "icon": "mic",
       "video": "",
-      "poster": "assets/covers/english.png",
+      "poster": "assets/covers/english.webp",
       "intents": [],
-      "cover": "assets/covers/english.png"
+      "cover": "assets/covers/english.webp"
     },
     {
       "category": "fun",
@@ -418,9 +418,9 @@ window.ICAR_CATALOG = {
       "legacySkill": "海龟汤",
       "icon": "sparkles",
       "video": "",
-      "poster": "assets/covers/games.png",
+      "poster": "assets/covers/games.webp",
       "intents": [],
-      "cover": "assets/covers/games.png"
+      "cover": "assets/covers/games.webp"
     },
     {
       "category": "fun",
@@ -431,9 +431,9 @@ window.ICAR_CATALOG = {
       "legacySkill": "多任务控车",
       "icon": "sliders",
       "video": "",
-      "poster": "assets/covers/audio.png",
+      "poster": "assets/covers/audio.webp",
       "intents": [],
-      "cover": "assets/covers/audio.png"
+      "cover": "assets/covers/audio.webp"
     },
     {
       "category": "fun",
@@ -444,9 +444,9 @@ window.ICAR_CATALOG = {
       "legacySkill": "Claw 全能助手",
       "icon": "user",
       "video": "",
-      "poster": "assets/covers/audio.png",
+      "poster": "assets/covers/audio.webp",
       "intents": [],
-      "cover": "assets/covers/persona.png"
+      "cover": "assets/covers/persona.webp"
     },
     {
       "category": "fun",
@@ -457,9 +457,9 @@ window.ICAR_CATALOG = {
       "legacySkill": "沿途识物",
       "icon": "search",
       "video": "",
-      "poster": "assets/covers/route.png",
+      "poster": "assets/covers/route.webp",
       "intents": [],
-      "cover": "assets/covers/visual-chat.png"
+      "cover": "assets/covers/visual-chat.webp"
     },
     {
       "category": "car",
@@ -470,7 +470,7 @@ window.ICAR_CATALOG = {
       "legacySkill": "多任务控车",
       "icon": "car",
       "video": "",
-      "poster": "assets/covers/cabin.png",
+      "poster": "assets/covers/cabin.webp",
       "intents": [
         "车里有点闷，帮我改善空气",
         "空调调到23度",
@@ -485,7 +485,7 @@ window.ICAR_CATALOG = {
       ],
       "query": "车里有点闷，帮我改善空气，空调调到23度，风量二档，不要直吹我，打开主驾座椅通风，副驾温度调到24度，后排风量小一点，关闭所有车窗，氛围灯换成暖色，把这套设置保存为我的偏好。",
       "futureVideo": "assets/videos/ma-car.mp4",
-      "cover": "assets/covers/ma-car.png"
+      "cover": "assets/covers/ma-car.webp"
     },
     {
       "category": "car",
@@ -496,7 +496,7 @@ window.ICAR_CATALOG = {
       "legacySkill": "惬意午休",
       "icon": "car",
       "video": "",
-      "poster": "assets/covers/cabin.png",
+      "poster": "assets/covers/cabin.webp",
       "intents": [],
       "automation": {
         "trigger": "驻车且用户启动午休",
@@ -509,7 +509,7 @@ window.ICAR_CATALOG = {
         "triggerType": "车辆状态",
         "legacyId": null
       },
-      "cover": "assets/covers/nap.png"
+      "cover": "assets/covers/nap.webp"
     },
     {
       "category": "car",
@@ -520,9 +520,9 @@ window.ICAR_CATALOG = {
       "legacySkill": "车辆知识问答",
       "icon": "book",
       "video": "",
-      "poster": "assets/covers/cabin.png",
+      "poster": "assets/covers/cabin.webp",
       "intents": [],
-      "cover": "assets/covers/manual.png"
+      "cover": "assets/covers/manual.webp"
     },
     {
       "category": "car",
@@ -535,7 +535,7 @@ window.ICAR_CATALOG = {
       "video": "",
       "poster": "assets/brand/前45.webp",
       "intents": [],
-      "cover": "assets/covers/repair.png"
+      "cover": "assets/covers/repair.webp"
     },
     {
       "category": "car",
@@ -548,7 +548,7 @@ window.ICAR_CATALOG = {
       "video": "",
       "poster": "assets/brand/前45.webp",
       "intents": [],
-      "cover": "assets/covers/outside-park.png"
+      "cover": "assets/covers/outside-park.webp"
     },
     {
       "category": "car",
@@ -559,9 +559,9 @@ window.ICAR_CATALOG = {
       "legacySkill": "多任务控车",
       "icon": "car",
       "video": "",
-      "poster": "assets/covers/cabin.png",
+      "poster": "assets/covers/cabin.webp",
       "intents": [],
-      "cover": "assets/covers/outside-control.png"
+      "cover": "assets/covers/outside-control.webp"
     },
     {
       "category": "travel",
@@ -572,7 +572,7 @@ window.ICAR_CATALOG = {
       "legacySkill": "多日行程规划",
       "icon": "route",
       "video": "",
-      "poster": "assets/covers/route.png",
+      "poster": "assets/covers/route.webp",
       "intents": [
         "导航去公司",
         "途经我以前去过的那家咖啡店",
@@ -587,7 +587,7 @@ window.ICAR_CATALOG = {
       ],
       "query": "导航去公司，途经我以前去过的那家咖啡店，顺路找有空闲充电枪的快充站，把咖啡店和充电站加入途经点并排好顺序，避开拥堵路段，尽量少走收费路段，终点设到公司园区公共入口，告诉我预计到达时间，比较一下备选路线，记住这次路线偏好。",
       "futureVideo": "assets/videos/ma-travel.mp4",
-      "cover": "assets/covers/ma-travel.png"
+      "cover": "assets/covers/ma-travel.webp"
     },
     {
       "category": "travel",
@@ -598,9 +598,9 @@ window.ICAR_CATALOG = {
       "legacySkill": "常用地直达",
       "icon": "memory",
       "video": "",
-      "poster": "assets/covers/route.png",
+      "poster": "assets/covers/route.webp",
       "intents": [],
-      "cover": "assets/covers/memory-nav.png"
+      "cover": "assets/covers/memory-nav.webp"
     },
     {
       "category": "travel",
@@ -611,9 +611,9 @@ window.ICAR_CATALOG = {
       "legacySkill": "目的地发现与精准到达",
       "icon": "route",
       "video": "",
-      "poster": "assets/covers/route.png",
+      "poster": "assets/covers/route.webp",
       "intents": [],
-      "cover": "assets/covers/precise-nav.png"
+      "cover": "assets/covers/precise-nav.webp"
     },
     {
       "category": "travel",
@@ -624,9 +624,9 @@ window.ICAR_CATALOG = {
       "legacySkill": "多日行程规划",
       "icon": "route",
       "video": "",
-      "poster": "assets/covers/route.png",
+      "poster": "assets/covers/route.webp",
       "intents": [],
-      "cover": "assets/covers/guide-route.png"
+      "cover": "assets/covers/guide-route.webp"
     },
     {
       "category": "travel",
@@ -637,9 +637,9 @@ window.ICAR_CATALOG = {
       "legacySkill": "模糊POI搜索",
       "icon": "search",
       "video": "",
-      "poster": "assets/covers/route.png",
+      "poster": "assets/covers/route.webp",
       "intents": [],
-      "cover": "assets/covers/along-route.png"
+      "cover": "assets/covers/along-route.webp"
     },
     {
       "category": "life",
@@ -650,7 +650,7 @@ window.ICAR_CATALOG = {
       "legacySkill": "餐厅订座与聚餐安排",
       "icon": "service",
       "video": "",
-      "poster": "assets/covers/dining.png",
+      "poster": "assets/covers/dining.webp",
       "intents": [
         "找一家适合四个人聚餐的安静川菜馆",
         "在附近选评价好的",
@@ -665,7 +665,7 @@ window.ICAR_CATALOG = {
       ],
       "query": "找一家适合四个人聚餐的安静川菜馆，在附近选评价好的，人均控制在150元以内，看看今晚19点有没有空位，告诉我等位多久，确认附近能停车，口味微辣，少油，确认后帮我订座，订之前说明费用和取消规则，记住我们的聚餐偏好。",
       "futureVideo": "assets/videos/ma-life.mp4",
-      "cover": "assets/covers/ma-life.png"
+      "cover": "assets/covers/ma-life.webp"
     },
     {
       "category": "life",
@@ -676,9 +676,9 @@ window.ICAR_CATALOG = {
       "legacySkill": "餐厅订座与聚餐安排",
       "icon": "service",
       "video": "",
-      "poster": "assets/covers/dining.png",
+      "poster": "assets/covers/dining.webp",
       "intents": [],
-      "cover": "assets/covers/restaurant.png"
+      "cover": "assets/covers/restaurant.webp"
     },
     {
       "category": "life",
@@ -689,9 +689,9 @@ window.ICAR_CATALOG = {
       "legacySkill": "餐饮与商品下单（外卖）",
       "icon": "service",
       "video": "",
-      "poster": "assets/covers/dining.png",
+      "poster": "assets/covers/dining.webp",
       "intents": [],
-      "cover": "assets/covers/pickup.png"
+      "cover": "assets/covers/pickup.webp"
     },
     {
       "category": "life",
@@ -702,9 +702,9 @@ window.ICAR_CATALOG = {
       "legacySkill": "住宿",
       "icon": "service",
       "video": "",
-      "poster": "assets/covers/hotel.png",
+      "poster": "assets/covers/hotel.webp",
       "intents": [],
-      "cover": "assets/covers/hotel.png"
+      "cover": "assets/covers/hotel.webp"
     },
     {
       "category": "life",
@@ -715,9 +715,9 @@ window.ICAR_CATALOG = {
       "legacySkill": "电影票",
       "icon": "ticket",
       "video": "",
-      "poster": "assets/covers/cinema.png",
+      "poster": "assets/covers/cinema.webp",
       "intents": [],
-      "cover": "assets/covers/tickets.png"
+      "cover": "assets/covers/tickets.webp"
     },
     {
       "category": "entertainment",
@@ -728,7 +728,7 @@ window.ICAR_CATALOG = {
       "legacySkill": "音乐推荐与搜索",
       "icon": "media",
       "video": "",
-      "poster": "assets/covers/audio.png",
+      "poster": "assets/covers/audio.webp",
       "intents": [
         "放点适合夜间驾驶的轻快音乐",
         "优先中文女声",
@@ -743,7 +743,7 @@ window.ICAR_CATALOG = {
       ],
       "query": "放点适合夜间驾驶的轻快音乐，优先中文女声，加入我收藏的歌曲，不要伤感歌曲，把音量降低一点，开启随机播放，跳过最近重复听过的歌，整理成夜驾歌单，推荐几首相似歌曲，记住这套音乐偏好。",
       "futureVideo": "assets/videos/ma-music.mp4",
-      "cover": "assets/covers/audio.png"
+      "cover": "assets/covers/audio.webp"
     },
     {
       "category": "entertainment",
@@ -754,7 +754,7 @@ window.ICAR_CATALOG = {
       "legacySkill": "影视推荐与查询",
       "icon": "media",
       "video": "",
-      "poster": "assets/covers/cinema.png",
+      "poster": "assets/covers/cinema.webp",
       "intents": [
         "找到上次没看完的家庭喜剧",
         "先简短回顾剧情",
@@ -769,7 +769,7 @@ window.ICAR_CATALOG = {
       ],
       "query": "找到上次没看完的家庭喜剧，先简短回顾剧情，从上次位置继续播放，开启中文字幕，画质设为高清，音量调小一点，跳过片头，关闭自动播放下一集，收藏这部作品，记住这些观看偏好。",
       "futureVideo": "assets/videos/ma-video.mp4",
-      "cover": "assets/covers/ma-video.png"
+      "cover": "assets/covers/ma-video.webp"
     },
     {
       "category": "entertainment",
@@ -780,9 +780,9 @@ window.ICAR_CATALOG = {
       "legacySkill": "新闻播报",
       "icon": "book",
       "video": "",
-      "poster": "assets/covers/news.png",
+      "poster": "assets/covers/news.webp",
       "intents": [],
-      "cover": "assets/covers/news.png"
+      "cover": "assets/covers/news.webp"
     }
   ]
 };
