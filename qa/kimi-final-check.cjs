@@ -25,14 +25,13 @@ await p.locator('#v3More').click();await p.waitForTimeout(900);
 await checkImgs('smart-more');
 await p.screenshot({path:join(OUT,'final-smart-more.png')});
 // detail modal (MA card) + video card
-await p.locator('[data-category3="car"]').click();await p.waitForTimeout(800);
+await p.locator('#v3More').click();
 await p.locator('[data-scene3="ma-car"]').click();await p.waitForTimeout(800);
 await checkImgs('detail-ma-car');
 await p.screenshot({path:join(OUT,'final-detail-ma.png')});
 const intents=await p.locator('.v3Intents li').count();
-if(intents!==10)bad.push('MA intents != 10: '+intents);
+if(intents!==8)bad.push('ma-car intents != 8: '+intents);
 await p.evaluate(()=>closeModal());await p.waitForTimeout(300);
-await p.locator('[data-category3="smart"]').click();await p.waitForTimeout(600);
 await p.locator('[data-scene3="sentry-plus"]').click();await p.waitForTimeout(800);
 const hasVideo=await p.locator('.v3Detail video, dialog video').count();
 await p.screenshot({path:join(OUT,'final-detail-sentry.png')});

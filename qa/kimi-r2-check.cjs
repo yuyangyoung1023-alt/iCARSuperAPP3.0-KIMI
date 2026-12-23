@@ -13,12 +13,12 @@ p.on('pageerror',e=>issues.push('PAGEERROR: '+e.message));
 const f404=[];p.on('response',r=>{if(r.status()===404)f404.push(r.url())});
 await p.goto('http://127.0.0.1:8798/index.html');await p.waitForTimeout(2500);
 await p.screenshot({path:join(OUT,'r2-discover.png')});
-// 1. three video cards show new covers
-const coversOk=await p.evaluate(()=>['find-car','parking-pay','sentry-plus'].map(id=>{const img=document.querySelector(`[data-scene3="${id}"] img`);return img&&img.complete&&img.naturalWidth>0&&img.src.includes(id==='sentry-plus'?'sentry':id)}));
+// 1. two video cards show new covers
+const coversOk=await p.evaluate(()=>['find-car','sentry-plus'].map(id=>{const img=document.querySelector(`[data-scene3="${id}"] img`);return img&&img.complete&&img.naturalWidth>0&&img.src.includes(id==='sentry-plus'?'sentry':id)}));
 if(coversOk.some(x=>!x))issues.push('video card covers broken: '+coversOk);
 // 4. category switch triggers car+dog animations
 await p.locator('[data-category3="fun"]').click();await p.waitForTimeout(120);
-const anims=await p.evaluate(()=>document.getAnimations().map(a=>({t:a.effect.target.className||a.effect.target.id})).filter(a=>/v25|corgi/.test(a.t)).length);
+const anims=await p.evaluate(()=>document.getAnimations().filter(a=>a.effect.target.matches('.v25Lamp,.corgiHead')).length);
 if(anims<2)issues.push('category switch: car/dog animations='+anims);
 await p.waitForTimeout(1200);
 await p.screenshot({path:join(OUT,'r2-fun.png')});

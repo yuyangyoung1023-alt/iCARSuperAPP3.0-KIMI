@@ -35,28 +35,41 @@ window.ICAR_CATALOG = {
     {
       "category": "smart",
       "sceneId": "find-car",
-      "name": "寻车场景（AI停车位置记忆）",
-      "description": "离车记位置，回来轻松找到车",
+      "name": "寻车与停车缴费",
+      "description": "找到爱车，扫码缴清停车费",
       "domain": "出行助手",
       "legacySkill": "目的地发现与精准到达",
       "icon": "route",
-      "video": "assets/videos/AI停车位置记忆.mp4",
+      "video": "assets/videos/find-car-parking.mp4",
       "poster": "assets/covers/find-car.webp",
+      "liveVideo": "assets/videos/find-car-parking-live.mp4",
+      "livePoster": "assets/covers/find-car-parking-live.jpg",
       "intents": [],
-      "cover": "assets/covers/find-car.webp"
-    },
-    {
-      "category": "smart",
-      "sceneId": "parking-pay",
-      "name": "停车缴费（停车扫码支付）",
-      "description": "识别停车码，确认后完成缴费",
-      "domain": "生活服务",
-      "legacySkill": "停车缴费",
-      "icon": "parking",
-      "video": "assets/videos/停车扫码支付.mp4",
-      "poster": "assets/covers/parking-pay.webp",
-      "intents": [],
-      "cover": "assets/covers/parking-pay.webp"
+      "cover": "assets/covers/find-car.webp",
+      "chapters": [
+        {
+          "name": "寻车",
+          "start": 0,
+          "text": "查看离车时记录的位置，找到爱车。"
+        },
+        {
+          "name": "停车缴费",
+          "start": 30.08,
+          "text": "识别停车码，核对停车费后确认支付。"
+        }
+      ],
+      "liveChapters": [
+        {
+          "name": "手机寻车",
+          "start": 165,
+          "text": "扫码在手机上查看停车位置和车位周围的画面。"
+        },
+        {
+          "name": "出口扫码",
+          "start": 300,
+          "text": "查看车机识别并放大停车场出口二维码的过程。"
+        }
+      ]
     },
     {
       "category": "smart",
@@ -68,21 +81,84 @@ window.ICAR_CATALOG = {
       "icon": "shield",
       "video": "assets/videos/哨兵PLUS.mp4",
       "poster": "assets/covers/sentry.webp",
+      "liveVideo": "assets/videos/sentry-plus-live.mp4",
+      "livePoster": "assets/covers/sentry-plus-live.jpg",
       "intents": [],
       "cover": "assets/covers/sentry.webp"
     },
     {
       "category": "smart",
-      "sceneId": "app-master",
-      "name": "智能应用大师",
-      "description": "用自然语言协同应用完成任务",
+      "sceneId": "ma-car",
+      "name": "一句话，搞定复杂车控",
+      "description": "一次表达，安排舒适座舱",
+      "domain": "车辆控制",
+      "legacySkill": "多任务控车",
+      "icon": "car",
+      "video": "assets/videos/ma-car.mp4",
+      "poster": "assets/covers/ma-car-poster.jpg",
+      "intents": [
+        "主驾空调调到24度",
+        "副驾打开座椅通风",
+        "四个车窗全部关上",
+        "导航去光华路中央电视台",
+        "选一条不堵车的路线",
+        "驾驶模式切到舒适模式",
+        "播放一首周杰伦的青花瓷",
+        "音量调到40%"
+      ],
+      "query": "主驾空调调到24度，副驾打开座椅通风，四个车窗全部关上，导航去光华路中央电视台，选一条不堵车的路线，驾驶模式切到舒适模式，播放一首周杰伦的青花瓷，音量调到40%",
+      "cover": "assets/covers/ma-car.webp"
+    },
+    {
+      "category": "smart",
+      "sceneId": "distributed-agents",
+      "name": "分布式智能体",
+      "description": "导航、车控、音乐，一句话协同",
+      "detailDescription": "多轮对话中，随时调整途经点",
       "domain": "全局语音",
       "legacySkill": "Claw 全能助手",
       "icon": "sparkles",
-      "video": "",
-      "poster": "assets/covers/automation.webp",
+      "video": "assets/videos/distributed-agents.mp4",
+      "poster": "assets/covers/distributed-agents-poster.jpg",
       "intents": [],
-      "cover": "assets/covers/app-master.webp"
+      "cover": "assets/covers/distributed-agents.webp",
+      "query": "首轮：我要去从五道口去颐和园，顺路去紫光园买个酸奶\n二轮：不去紫光园了， 买杯咖啡吧",
+      "agents": [
+        [
+          "规划路线",
+          "从五道口去颐和园，途经紫光园买酸奶"
+        ],
+        [
+          "调整行程",
+          "取消紫光园这个途经点，目的地仍是颐和园"
+        ],
+        [
+          "沿途搜索",
+          "查找顺路的咖啡店，更新导航路线"
+        ]
+      ]
+    },
+    {
+      "category": "smart",
+      "sceneId": "app-master",
+      "name": "智能应用大师",
+      "description": "说出需求，定制专属桌面卡片",
+      "detailDescription": "用自然语言生成桌面卡片，定制语音交互界面（VUI）的样式。",
+      "domain": "全局语音",
+      "legacySkill": "Claw 全能助手",
+      "icon": "sparkles",
+      "video": "assets/videos/app-master.mp4",
+      "poster": "assets/covers/app-master-poster.jpg",
+      "intents": [],
+      "cover": "assets/covers/app-master.webp",
+      "query": "把天气卡片上的气温放大，下面显示降雨概率。\n帮我做张露营卡片，放上营地天气和能勾选的装备清单。\n语音助手回复时，用大字显示关键信息。",
+      "chapters": [
+        {
+          "name": "查看卡片效果",
+          "start": 151,
+          "text": "跳到车机桌面，查看天气、出发安排和行前清单。"
+        }
+      ]
     },
     {
       "category": "smart",
@@ -463,32 +539,6 @@ window.ICAR_CATALOG = {
     },
     {
       "category": "car",
-      "sceneId": "ma-car",
-      "name": "一句话，搞定复杂车控（MA）",
-      "description": "一次表达，安排舒适座舱",
-      "domain": "车辆控制",
-      "legacySkill": "多任务控车",
-      "icon": "car",
-      "video": "",
-      "poster": "assets/covers/cabin.webp",
-      "intents": [
-        "车里有点闷，帮我改善空气",
-        "空调调到23度",
-        "风量二档",
-        "不要直吹我",
-        "打开主驾座椅通风",
-        "副驾温度调到24度",
-        "后排风量小一点",
-        "关闭所有车窗",
-        "氛围灯换成暖色",
-        "把这套设置保存为我的偏好"
-      ],
-      "query": "车里有点闷，帮我改善空气，空调调到23度，风量二档，不要直吹我，打开主驾座椅通风，副驾温度调到24度，后排风量小一点，关闭所有车窗，氛围灯换成暖色，把这套设置保存为我的偏好。",
-      "futureVideo": "assets/videos/ma-car.mp4",
-      "cover": "assets/covers/ma-car.webp"
-    },
-    {
-      "category": "car",
       "sceneId": "nap",
       "name": "惬意午休",
       "description": "为一段小憩准备舒适环境",
@@ -566,7 +616,7 @@ window.ICAR_CATALOG = {
     {
       "category": "travel",
       "sceneId": "ma-travel",
-      "name": "一句话，安排复杂行程（MA）",
+      "name": "一句话，安排复杂行程",
       "description": "目的地、途经点与偏好，一起说",
       "domain": "出行助手",
       "legacySkill": "多日行程规划",
@@ -644,7 +694,7 @@ window.ICAR_CATALOG = {
     {
       "category": "life",
       "sceneId": "ma-life",
-      "name": "一句话，安排聚餐（MA）",
+      "name": "一句话，安排聚餐",
       "description": "口味、人数与时间，一次交代",
       "domain": "生活服务",
       "legacySkill": "餐厅订座与聚餐安排",
@@ -722,7 +772,7 @@ window.ICAR_CATALOG = {
     {
       "category": "entertainment",
       "sceneId": "ma-music",
-      "name": "一句话，玩转音乐（MA）",
+      "name": "一句话，玩转音乐",
       "description": "选歌、播放与偏好，一次说清",
       "domain": "媒资娱乐",
       "legacySkill": "音乐推荐与搜索",
@@ -748,7 +798,7 @@ window.ICAR_CATALOG = {
     {
       "category": "entertainment",
       "sceneId": "ma-video",
-      "name": "一句话，玩转视频（MA）",
+      "name": "一句话，玩转视频",
       "description": "找回剧情，继续上次的精彩",
       "domain": "媒资娱乐",
       "legacySkill": "影视推荐与查询",

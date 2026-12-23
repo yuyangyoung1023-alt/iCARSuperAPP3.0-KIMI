@@ -16,16 +16,38 @@ S.services=S.services.filter(s=>s.source==='我的场景'||presetIds.has(s.id));
 ensureTableScenes=()=>{for(const seed of seeds){let current=S.services.find(s=>s.id===seed.id);if(!current)S.services.push({...seed});else Object.assign(current,{...seed,enabled:current.enabled})}};
 ensureTableScenes();persistV11();
 const app=$('.app'),home=$('#home');document.body.classList.add('v3');
-$('.brand').innerHTML='iCAR <b>Claw</b><small>3.0</small>';
+
 $('.topRight').insertAdjacentHTML('afterbegin','<button id="v3Pause" aria-label="暂停动效">暂停动效</button>');
 const nav=document.createElement('nav');nav.className='v3Nav';nav.setAttribute('aria-label','主导航');nav.innerHTML=[['discover','发现','sparkles'],['mine','我的场景','memory'],['settings','助手设置','settings']].map(([id,n,icon])=>`<button data-page3="${id}">${uiIcon(icon)}<span>${n}</span></button>`).join('');app.append(nav);
 
 const backdrop=home.querySelector('.motionRoom');app.prepend(backdrop);backdrop.classList.add('v3Backdrop');
-home.insertAdjacentHTML('beforeend',`<div class="v3Discover"><section class="v3Hero"><div class="heroCopy"><span class="v3Eyebrow">iCAR INTELLIGENCE · 随心而行</span><h1 id="v3Headline"></h1><p id="v3Description"></p><button class="v3Voice primary" onclick="openIntroVideo()">${uiIcon('media')} 查看完整介绍</button><small>一段视频，看懂 iCAR Claw 的完整能力</small></div><div class="v3Showroom"><div class="glassRoof"></div><div class="v3Platform"></div><img class="v25" src="assets/brand/v25-cutout.png" alt="白色 iCAR V25 前45度原图"><img class="corgi" src="assets/brand/卡基狗.png" alt="卡基狗"><span class="v25Label">iCAR V25 <i>一起，去更多地方</i></span></div></section><div class="v3Categories" role="tablist" aria-label="六大场景">${categories.map((c,i)=>`<button role="tab" data-category3="${c.id}" style="--arc:${[0,12,20,20,12,0][i]}px">${uiIcon(['sparkles','zodiac','car','route','service','media'][i])}<span><b>${c.name}</b><small>${c.subtitle}</small></span></button>`).join('')}</div><section class="v3Catalog"><header><div><h2 id="v3CategoryTitle"></h2><span id="v3Count"></span></div><div><button id="v3More">查看更多 · 10</button><button aria-label="向左浏览场景" data-slide="-1">‹</button><button aria-label="向右浏览场景" data-slide="1">›</button></div></header><div id="v3Cards" class="v3Cards"></div></section></div>`);
+home.insertAdjacentHTML('beforeend',`<div class="v3Discover"><section class="v3Hero"><div class="heroCopy"><span class="v3Eyebrow">iCAR INTELLIGENCE · 随心而行</span><h1 id="v3Headline"></h1><p id="v3Description"></p><button class="v3Voice primary" onclick="openIntroVideo()">${uiIcon('media')} 查看完整介绍</button><small>一段视频，看懂 iCAR Agent 的完整能力</small></div><div class="v3Showroom"><div class="glassRoof"></div><div class="v3Platform"></div><button type="button" class="v3CarButton" aria-label="点亮 V25 车灯">
+  <img class="v25" src="assets/brand/v25-cutout.png" alt="白色 iCAR V25" draggable="false">
+  <svg class="v3Lamps" viewBox="0 0 825 470" aria-hidden="true">
+    <defs>
+      <radialGradient id="lampBloom">
+        <stop stop-color="white"/><stop offset=".16" stop-color="#e8fbff" stop-opacity=".96"/>
+        <stop offset=".45" stop-color="#8cdcff" stop-opacity=".55"/><stop offset="1" stop-color="#68aaff" stop-opacity="0"/>
+      </radialGradient>
+      <g id="v25Light">
+        <ellipse rx="90" ry="82" fill="url(#lampBloom)"/>
+        <ellipse rx="154" ry="5" fill="url(#lampBloom)"/>
+        <ellipse rx="23" ry="27" stroke="#e6fcff" stroke-width="4" fill="none"/>
+        <ellipse rx="12" ry="8" fill="white"/>
+      </g>
+    </defs>
+    <g class="v25Lamp" transform="translate(70 212) scale(.62 .9)"><use href="#v25Light"/></g>
+    <g class="v25Lamp" transform="translate(289 196)"><use href="#v25Light"/></g>
+  </svg>
+</button>
+<button type="button" class="v3DogButton" aria-label="和卡基狗打招呼">
+  <img class="corgi" src="assets/brand/卡基狗.png" alt="卡基狗" draggable="false">
+  <img class="corgiHead" src="assets/brand/卡基狗.png" alt="" draggable="false">
+</button><span class="v25Label">iCAR V25 <i>一起，去更多地方</i></span></div></section><div class="v3Categories" role="tablist" aria-label="六大场景">${categories.map((c,i)=>`<button role="tab" data-category3="${c.id}" style="--arc:${[0,12,20,20,12,0][i]}px">${uiIcon(['sparkles','zodiac','car','route','service','media'][i])}<span><b>${c.name}</b><small>${c.subtitle}</small></span></button>`).join('')}</div><section class="v3Catalog"><header><div><h2 id="v3CategoryTitle"></h2><span id="v3Count"></span></div><div><button id="v3More">查看更多</button><button aria-label="向左浏览场景" data-slide="-1">‹</button><button aria-label="向右浏览场景" data-slide="1">›</button></div></header><div id="v3Cards" class="v3Cards"></div></section></div>`);
 const manager=document.createElement('section');manager.id='v3Mine';manager.innerHTML=`<header class="v3ManagerHeader"><div><span class="v3Eyebrow">MY AUTOMATIONS</span><h1>我的场景</h1><p>把日常交给 iCAR，把时间留给自己。</p></div><div><button class="primary" onclick="createScene()">＋ 创建场景</button></div></header><div class="v3Tabs"><div class="v3SourceCards"><button class="v3SourceCard" data-source3="preset"><b>系统推荐</b><span id="v3PresetCount"></span></button><button class="v3SourceCard" data-source3="custom"><b>我的创建</b><span id="v3CustomCount"></span></button></div><label class="v3Search">${uiIcon('search')}<input id="v3Search" placeholder="搜索场景名称" aria-label="搜索我的场景"></label></div><div id="v3ManagerCount"></div><div id="v3Grid" class="v3Grid"></div>`;$('.screen').append(manager);
 $('[data-page="services"]').hidden=true;
 const settingsContent=$('#settings .content');
-const settingsTop=document.createElement('header');settingsTop.className='v3SettingsTop';settingsTop.innerHTML=`<button id="v3SettingsBack" aria-label="返回发现">${uiIcon('arrowRight')} 返回</button><div><span>iCAR Claw</span><h1>助手设置</h1></div><span>让每一次交互，更合你的心意</span>`;
+const settingsTop=document.createElement('header');settingsTop.className='v3SettingsTop';settingsTop.innerHTML=`<button id="v3SettingsBack" aria-label="返回发现">${uiIcon('arrowRight')} 返回</button><div><span>iCAR Agent</span><h1>助手设置</h1></div><span>让每一次交互，更合你的心意</span>`;
 $('#settings').prepend(settingsTop);$('#v3SettingsBack').onclick=()=>go('discover');
 const settingsNav=document.createElement('nav');settingsNav.className='v3SettingsNav';settingsNav.setAttribute('aria-label','设置分类');settingsNav.innerHTML=[['memory','我的记忆'],['personal','我的智能代理'],['voice','语音与唤醒'],['account','账号'],['privacy','隐私与权限']].map(([id,n])=>`<button data-set3="${id}">${n}</button>`).join('');settingsTop.after(settingsNav);
 settingsNav.onclick=e=>{const b=e.target.closest('[data-set3]');if(!b)return;ui.settings=b.dataset.set3;displaySettings(b.dataset.set3);remember()};
@@ -39,17 +61,18 @@ function enterSurface(page){const el=page==='discover'?$('.v3Discover'):page==='
 function displaySettings(p){p=['memory','personal','voice','account','privacy'].includes(p)?p:'voice';const pageKey=(p==='account'||p==='privacy')?'privacy':p;original.showPage(pageKey);settingsContent.querySelectorAll('.page:not(#page-services)').forEach(e=>e.classList.toggle('active',e.id==='page-'+pageKey));document.querySelectorAll('[data-set3]').forEach(b=>{b.classList.toggle('active',b.dataset.set3===p);b.setAttribute('aria-current',b.dataset.set3===p?'page':'false')});settingsContent.scrollTop=0;if(p==='privacy')requestAnimationFrame(()=>{const t=[...document.querySelectorAll('#page-privacy h2')].find(x=>/身份识别|权限/.test(x.textContent));if(t)t.scrollIntoView({block:'start',behavior:ui.paused?'instant':'smooth'})});}
 
 function remember(){store.put(ui)}
-function go(page){guardRoleNavigationV11(()=>{stopPlayer();closeModal();ui.page=page;app.dataset.page3=page;home.style.display=page==='discover'?'block':'none';manager.hidden=page!=='mine';$('#settings').classList.toggle('open',page==='settings');$('#bottomNav').style.display='none';nav.querySelectorAll('button').forEach(b=>{b.classList.toggle('active',b.dataset.page3===page);b.setAttribute('aria-current',b.dataset.page3===page?'page':'false')});if(page==='settings')displaySettings(ui.settings);if(page==='mine')renderManager();enterSurface(page);remember()})}
+function go(page){guardRoleNavigationV11(()=>{cancelGreeting();stopPlayer();closeModal();ui.page=page;app.dataset.page3=page;home.style.display=page==='discover'?'block':'none';manager.hidden=page!=='mine';$('#settings').classList.toggle('open',page==='settings');$('#bottomNav').style.display='none';nav.querySelectorAll('button').forEach(b=>{b.classList.toggle('active',b.dataset.page3===page);b.setAttribute('aria-current',b.dataset.page3===page?'page':'false')});if(page==='settings')displaySettings(ui.settings);if(page==='mine')renderManager();enterSurface(page);remember()})}
 openSettings=function(p){if(p==='services'){go('mine');return}ui.settings=p||'voice';go('settings')};
 goHome=()=>go('discover');showPage=function(p){if(p==='services'){go('mine');return}displaySettings(p);if(['memory','personal','voice','privacy'].includes(p)){ui.settings=p;remember()}};
 nav.onclick=e=>{let b=e.target.closest('[data-page3]');if(b)go(b.dataset.page3)};
 function cardArt(s){return `<img class="sceneCover" src="${h(s.cover)}" alt="${h(s.name)}场景封面" decoding="async">`}
 function managedCover(s){const exact=byId.get(s.sceneId)||byId.get(s.id);if(exact)return exact.cover;const text=[s.name,s.trigger,...s.actions].join(' ');const file=/雨|雾|视野/.test(text)?'visibility':/儿童|孩子/.test(text)?'child':/宠物/.test(text)?'pet':/音乐|播放|音量/.test(text)?'audio':/导航|公司|出发|到达/.test(text)?'commute':/空调|座椅|午休/.test(text)?'welcome':'scene-master';return 'assets/covers/'+file+'.webp';}
-function renderDiscover(){const c=categories.find(c=>c.id===ui.category),all=scenes.filter(s=>s.category===c.id),list=c.id==='smart'&&!ui.more?all.slice(0,5):all;
-$('#v3Headline').innerHTML=({'smart':'让 iCAR 在合适的时机<br>主动为你做更多','fun':'一路好奇<br>一路有趣','car':'你的舒适<br>一句话就懂','travel':'想去的地方<br>一起好好抵达','life':'把生活的精彩<br>安排在路上','entertainment':'喜欢的声音与故事<br>一路相伴'})[c.id];$('#v3Description').textContent=c.subtitle+'。探索每一种可能，让每次出发更从容。';$('#v3CategoryTitle').textContent=c.name;$('#v3Count').textContent=`${all.length} 个场景`;$('#v3More').hidden=c.id!=='smart';$('#v3More').textContent=ui.more?'收起更多':'查看更多 · 10';$('#v3More').setAttribute('aria-expanded',String(ui.more));
+const smartPreviewCount=5;
+function renderDiscover(){const c=categories.find(c=>c.id===ui.category),all=scenes.filter(s=>s.category===c.id),list=c.id==='smart'&&!ui.more?all.slice(0,smartPreviewCount):all;
+$('#v3Headline').innerHTML=({'smart':'让 iCAR 在合适的时机<br>主动为你做更多','fun':'一路好奇<br>一路有趣','car':'你的舒适<br>一句话就懂','travel':'想去的地方<br>一起好好抵达','life':'把生活的精彩<br>安排在路上','entertainment':'喜欢的声音与故事<br>一路相伴'})[c.id];$('#v3Description').textContent=c.subtitle+'。探索每一种可能，让每次出发更从容。';$('#v3CategoryTitle').textContent=c.name;$('#v3Count').textContent=`${all.length} 个场景`;$('#v3More').hidden=c.id!=='smart'||all.length<=smartPreviewCount;$('#v3More').textContent=ui.more?'收起更多':`查看更多 · ${all.length-smartPreviewCount}`;$('#v3More').setAttribute('aria-expanded',String(ui.more));
 document.querySelectorAll('[data-category3]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.category3===c.id)));
 $('#v3Cards').innerHTML=list.map((s,i)=>`<button class="v3Card" data-scene3="${s.sceneId}"><div class="v3CardArt">${cardArt(s,i)}</div><div class="v3CardCopy"><h3>${h(s.name)}</h3><p>${h(s.description)}</p><span>查看详情 <b>↗</b></span></div></button>`).join('');$('#v3Cards').scrollLeft=ui.scroll[c.id]||0;}
-const APP_SCENES=new Set(['find-car','parking-pay','sentry-plus']);
+const APP_SCENES=new Set(['find-car','sentry-plus']);
 window.launchAppDemo=function(id){const sc=byId.get(id);if(!sc)return;stopPlayer();
 document.querySelectorAll('.v3AppLaunch').forEach(e=>e.remove());
 const ov=document.createElement('div');ov.className='v3AppLaunch';ov.setAttribute('role','dialog');ov.setAttribute('aria-label',sc.name+' APP 演示');
@@ -57,62 +80,194 @@ ov.innerHTML=`<div class="v3AppBoot"><img src="${h(sc.cover)}" alt=""><h2>${h(sc
 document.body.append(ov);
 ov._timer=setTimeout(()=>{ov.classList.add('ready');ov.innerHTML=`<div class="v3AppScreen"><header><img src="${h(sc.cover)}" alt=""><b>${h(sc.name)}</b><span>独立 APP · 演示示意</span><button onclick="this.closest('.v3AppLaunch').remove()">关闭</button></header><div class="v3AppBody"><img class="v3AppHero" src="${h(sc.cover)}" alt="${h(sc.name)} APP 界面示意"><div class="v3AppCopy"><h3>${h(sc.name)}</h3><p>${h(sc.description)}</p><small>此处为跳转到独立 APP 的演示界面，正式版本将在此打开对应 APP。</small></div></div></div>`},1500);
 ov.onclick=e=>{if(e.target===ov){clearTimeout(ov._timer);ov.remove()}}};
-window.openIntroVideo=function(){modal(`${modalCloseButton()}<div class="v3Intro"><span class="v3Eyebrow">ICAR CLAW · FULL INTRODUCTION</span><h2>完整介绍</h2><p class="sub">一段视频，看懂 iCAR Claw 的完整能力</p><div class="v3IntroStage"><video id="v3IntroVideo" controls playsinline preload="auto" src="assets/videos/intro.mp4"></video><div class="v3IntroEmpty" id="v3IntroEmpty" hidden><span class="v3IntroPlay">▶</span><b>完整介绍视频</b><span>视频接入中，后续在此播放</span></div></div></div>`,'v3IntroModal');
+window.openIntroVideo=function(){modal(`${modalCloseButton()}<div class="v3Intro"><span class="v3Eyebrow">iCAR Agent · FULL INTRODUCTION</span><h2>完整介绍</h2><p class="sub">一段视频，看懂 iCAR Agent 的完整能力</p><div class="v3IntroStage"><video id="v3IntroVideo" controls playsinline preload="auto" src="assets/videos/intro.mp4"></video><div class="v3IntroEmpty" id="v3IntroEmpty" hidden><span class="v3IntroPlay">▶</span><b>完整介绍视频</b><span>视频接入中，后续在此播放</span></div></div></div>`,'v3IntroModal');
 const v=document.getElementById('v3IntroVideo'),empty=document.getElementById('v3IntroEmpty');
 const showEmpty=()=>{v.hidden=true;empty.hidden=false};
 v.addEventListener('error',showEmpty);v.addEventListener('loadeddata',()=>{v.hidden=false;empty.hidden=true});
 if(v.error||!v.currentSrc)showEmpty()};
 const priorCloseModal=closeModal;closeModal=function(){const v=document.getElementById('v3IntroVideo');if(v){try{v.pause()}catch{}}priorCloseModal()};
-function stageShow(ci){if(ui.paused||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const car=$('.v25'),dog=$('.corgi');
+// Keep the tires and paws planted. Only the light beams and the dog's head respond.
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const showroom=$('.v3Showroom');
+const greetings=new Set();
+function cancelGreeting(){
+  greetings.forEach(a=>a.cancel());
+  greetings.clear();
+}
+function respondToTap(event){
+  cancelGreeting();
+  if(ui.paused||reducedMotion.matches)return;
+  const dog=$('.v3DogButton'), box=dog.getBoundingClientRect();
+  const target=event.target.closest('button').getBoundingClientRect();
+  const x=event.detail ? event.clientX : target.left+target.width/2;
+  const tilt=x<box.left+box.width/2 ? -8 : 8;
+  const petFirst=dog.contains(event.target);
+  function cue(el,frames,duration,delay=0){
+    const a=el.animate(frames,{duration,delay,easing:'cubic-bezier(.35,0,.2,1)'});
+    greetings.add(a);
+    a.onfinish=()=>greetings.delete(a);
+  }
+  showroom.querySelectorAll('.v25Lamp').forEach((lamp,i)=>{
+    cue(lamp,[{opacity:0},{opacity:1,offset:.18},{opacity:.84,offset:.5},{opacity:0}],
+        820,(petFirst?180:0)+(tilt<0?i:1-i)*65);
+  });
+  cue($('.corgiHead'),[
+    {transform:'none'},
+    {transform:'rotate('+tilt+'deg)',offset:.27},
+    {transform:'rotate('+tilt+'deg)',offset:.46},
+    {transform:'translateY(2.3%) rotateX(14deg) rotate('+tilt*.45+'deg)',offset:.66},
+    {transform:'rotate(-1deg)',offset:.86},
+    {transform:'none'}
+  ],960,petFirst?0:85);
+  cue($('.dogPedestal'),[{opacity:.5},{opacity:1,boxShadow:'0 0 28px #8ae4ff'},{opacity:.5}],850);
+}
+showroom.addEventListener('click',e=>{
+  if(e.target.closest('.v3CarButton,.v3DogButton'))respondToTap(e);
+});
+reducedMotion.addEventListener('change',cancelGreeting);
+function stageShow(){
+  if(ui.paused||reducedMotion.matches)return;
 [...document.querySelectorAll('#v3Cards .v3Card')].forEach((c,i)=>c.animate([{opacity:0,transform:'translateY(34px) scale(.93)',filter:'blur(5px)'},{opacity:1,transform:'none',filter:'blur(0px)'}],{duration:720,delay:65*i,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'}));
 [...document.querySelectorAll('.heroCopy>*')].forEach((el,i)=>el.animate([{opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'none'}],{duration:620,delay:85*i,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'}));
 document.querySelectorAll('.platformRing').forEach((r,i)=>r.animate([{transform:'scale(.85)',opacity:.95},{transform:'scale(1.55)',opacity:0}],{duration:1250,delay:170*i,easing:'cubic-bezier(.16,1,.3,1)'}));
 const sweep=$('.v3Sweep');if(sweep)sweep.animate([{opacity:0,transform:'translateX(-34%)'},{opacity:.6,offset:.45},{opacity:0,transform:'translateX(34%)'}],{duration:1500,easing:'ease-in-out'});
-const v=ci%3;
-const easeOut='cubic-bezier(.16,1,.3,1)',easeIn='cubic-bezier(.55,.06,.68,.19)',spring='cubic-bezier(.34,1.56,.64,1)';
-const carBody=[[
-{transform:'translateX(0) rotate(0deg) translateY(0)',offset:0,easing:easeIn},
-{transform:'translateX(-92px) rotate(-1.1deg) translateY(-5px)',offset:.3,easing:easeOut},
-{transform:'translateX(16px) rotate(.55deg) translateY(1px)',offset:.58,easing:spring},
-{transform:'translateX(-6px) translateY(-7px) rotate(-.3deg)',offset:.78,easing:easeOut},
-{transform:'none',offset:1}],[
-{transform:'translateX(0) rotate(0deg)',offset:0,easing:easeIn},
-{transform:'translateX(62px) rotate(.9deg) translateY(-4px)',offset:.3,easing:easeOut},
-{transform:'translateX(-24px) rotate(-.5deg) translateY(2px)',offset:.6,easing:spring},
-{transform:'translateX(7px) rotate(.2deg) translateY(0)',offset:.82,easing:easeOut},
-{transform:'none',offset:1}],[
-{transform:'translateY(0) rotate(0deg) scale(1)',offset:0,easing:easeIn},
-{transform:'translateY(7px) scale(1.015,.985)',offset:.18,easing:spring},
-{transform:'translateY(-24px) rotate(.8deg) scale(1)',offset:.48,easing:easeOut},
-{transform:'translateY(3px) rotate(-.3deg)',offset:.72,easing:spring},
-{transform:'translateY(-4px) rotate(.1deg)',offset:.87,easing:easeOut},
-{transform:'none',offset:1}]];
-car.animate(carBody[v],{duration:1500,easing:'linear'});
-const baseGlow='drop-shadow(0 30px 18px #020612)';
-car.animate([{filter:'brightness(1.05) '+baseGlow,offset:0},{filter:'brightness(1.45) drop-shadow(0 30px 28px #5aa8ff77)',offset:.32,easing:'ease-out'},{filter:'brightness(1.1) '+baseGlow,offset:.58},{filter:'brightness(1.38) drop-shadow(0 30px 24px #5aa8ff55)',offset:.8},{filter:'brightness(1.05) '+baseGlow,offset:1}],{duration:1500,easing:'linear'});
-dog.animate([
-{transform:'translateX(0) translateY(0) scale(1,1) rotate(0deg)',offset:0,easing:easeIn},
-{transform:'translateX(4px) translateY(9px) scale(1.2,.76) rotate(-5deg)',offset:.16,easing:spring},
-{transform:'translateX(-22px) translateY(-64px) scale(.88,1.16) rotate(-14deg)',offset:.42,easing:easeIn},
-{transform:'translateX(-30px) translateY(-44px) scale(.96,1.05) rotate(12deg)',offset:.6,easing:spring},
-{transform:'translateX(-6px) translateY(2px) scale(1.12,.84) rotate(4deg)',offset:.76,easing:spring},
-{transform:'translateX(0) translateY(-13px) scale(1,1) rotate(-2deg)',offset:.88,easing:easeOut},
-{transform:'none',offset:1}],{duration:1400,easing:'linear'})}
-$('.v3Categories').onclick=e=>{let b=e.target.closest('[data-category3]');if(!b)return;if(b.dataset.category3===ui.category)return;ui.category=b.dataset.category3;app.dataset.category3=ui.category;renderDiscover();stageShow(categories.findIndex(c=>c.id===ui.category));remember()};
+}
+$('.v3Categories').onclick=e=>{
+  const b=e.target.closest('button[data-category3]');
+  if(!b)return;
+  respondToTap(e);
+  if(b.dataset.category3===ui.category)return;
+  ui.category=b.dataset.category3;
+  renderDiscover();
+  stageShow();
+  remember();
+};
 $('#v3More').onclick=()=>{ui.more=!ui.more;ui.scroll.smart=0;renderDiscover();remember()};
 $('.v3Catalog').onclick=e=>{let b=e.target.closest('[data-slide]');if(b)$('#v3Cards').scrollBy({left:Number(b.dataset.slide)*$('#v3Cards').clientWidth*.8,behavior:ui.paused?'instant':'smooth'})};
 $('#v3Cards').onscroll=()=>{ui.scroll[ui.category]=$('#v3Cards').scrollLeft;remember()};
 $('#v3Cards').onclick=e=>{const b=e.target.closest('[data-scene3]');if(b)openDetail(b.dataset.scene3)};
 function stopPlayer(){if(player){clearInterval(player.timer);player=null}document.querySelectorAll('#modal video').forEach(v=>v.pause())}
-closeModal=function(){stopPlayer();original.close();if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});returnFocus=null};
+closeModal=function(){
+  if($('#modal .v3Detail') && location.protocol!=='file:'){
+    const url=new URL(location.href);
+    if(url.searchParams.has('scene')){
+      url.searchParams.delete('scene');
+      history.replaceState(history.state,'',url);
+    }
+  }
+  stopPlayer();original.close();if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});returnFocus=null
+};
 modal=function(html,cls){stopPlayer();original.modal(html,cls)};
+function chapterButtons(chapters,videoId){
+  return chapters.map((chapter,i)=>{
+    const time=[chapter.start/60,chapter.start%60].map(n=>String(Math.floor(n)).padStart(2,'0')).join(':');
+    return `<button class="v3Chapter" data-chapter="${i}" aria-controls="${videoId}" title="${h(chapter.text)}">
+      <span>${h(chapter.name)}</span><time>${time}</time><small>${h(chapter.text)}</small>
+    </button>`;
+  }).join('');
+}
+function detailNotes(s){
+  if(s.agents){
+    return `<h3>任务拆解，分步执行</h3>
+      <p class="v3Query">${h(s.query)}</p>
+      <ol class="v3AgentList">${s.agents.map(([name,task])=>`<li><strong>${h(name)}</strong>${h(task)}</li>`).join('')}</ol>
+      <p class="v3Boundary">这里演示任务如何分配。「立即体验」会启动语音助手，请说出自己的需求。</p>`;
+  }
+  if(s.chapters){
+    const buttons=chapterButtons(s.chapters,'v3Video');
+    if(s.sceneId==='app-master'){
+      const examples=s.query.split('\n').map(line=>`“${h(line)}”`).join('\n');
+      return `<h3>你可以这样说</h3>
+        <p class="v3Query">${examples}</p>
+        ${buttons}
+        <p class="v3Boundary">「立即体验」会启动语音助手，当前演示不会在桌面创建卡片。</p>`;
+    }
+    return `<h3>视频章节</h3>${buttons}
+      <p class="v3Boundary">点击章节跳转播放。「立即体验」展示独立应用界面，不会发起真实支付。</p>`;
+  }
+  if(s.intents.length){
+    const isCar=s.sceneId==='ma-car';
+    const note=isCar?'仅作演示，尚未接入偏好记忆、声纹识别和多任务连续执行功能。':'能力介绍：识别自然表达 → 拆解任务 → 协同执行 → 偏好记忆。此处为规划展示；未接入真实 Memory、声纹或十任务连续执行引擎。';
+    return `<h3>一次说出${isCar?'N':s.intents.length}个意图</h3>
+      <p class="v3Query">“${h(s.query)}”</p>
+      <ol class="v3Intents">${s.intents.map(x=>`<li>${h(x)}</li>`).join('')}</ol>
+      <p class="v3Boundary">${note}</p>`;
+  }
+  return `<h3>场景体验</h3><p>${h(s.automation?.trigger||'在合适的时机，说出你的需求')}</p><ol>${(s.automation?.actions||[s.description,'理解需求并确认必要信息','按当前已接入能力提供反馈']).map(a=>`<li>${h(a)}</li>`).join('')}</ol><p class="v3Boundary">演示用于说明交互；实际车辆、外部应用及服务需相应接入。语音体验沿用原 Demo 能力。</p>`;
+}
+function videoPanel(s,live=false){
+  const id=live?'v3LiveVideo':'v3Video';
+  const title=live?'实车演示':'功能介绍';
+  const src=live?s.liveVideo:s.video,poster=live?s.livePoster:s.poster;
+  const label=s.name+(live?'实车演示视频':'原始演示视频');
+  const video=`<video id="${id}" src="${h(src)}" ${poster?`poster="${h(poster)}"`:''} controls playsinline preload="metadata" aria-label="${h(label)}"></video>`;
+  const replay=`<button class="secondary" id="${id}Replay" aria-controls="${id}" ${s.liveVideo?`aria-label="重播${title}"`:''}>重播</button>`;
+  const controls=s.liveVideo?`<div class="v3PanelTitle"><h3>${title}</h3>${replay}</div>${video}`:video+replay;
+  const chapters=live?s.liveChapters:s.chapters;
+  const shortcuts=s.liveVideo&&chapters
+    ?`<div class="v3ChapterBar" role="group" aria-label="${title}章节">${chapterButtons(chapters,id)}</div>`:'';
+  return `<div class="v3Media">${controls}${shortcuts}<p class="v3VideoError" id="${id}Error" role="status"></p></div>`;
+}
+function detailBody(s){
+  if(s.liveVideo){
+    return `<div class="v3DetailBody v3VideoPair">
+      ${videoPanel(s)}${videoPanel(s,true)}
+      ${s.chapters?'':`<details class="v3SceneNotes"><summary>场景说明</summary><aside>${detailNotes(s)}</aside></details>`}
+    </div>`;
+  }
+  const ma=s.intents.length>0;
+  const media=s.video?videoPanel(s):`<div class="v3Media"><div class="v3DemoVisual${s.agents?' v3AgentDemo':''}">${cardArt(s,scenes.indexOf(s))}<span>${ma?'多意图演示':s.agents?'智能体协作演示':'场景介绍 · 动画演示'}</span><h3 id="v3FrameTitle">${h(s.name)}</h3><p id="v3FrameText">点击播放，了解这个场景</p><div class="v3DemoPulse"></div></div><div class="v3PlayerControls"><button id="v3Play">播放</button><input id="v3Seek" type="range" min="0" max="20" value="0" step="0.1" aria-label="演示进度"><span id="v3Time">00:00 / 00:20</span><button id="v3Replay">重播</button></div></div>`;
+  return `<div class="v3DetailBody">${media}<aside>${detailNotes(s)}</aside></div>`;
+}
+function bindDetailVideos(s){
+  const videos=document.querySelectorAll('#modal .v3Media video');
+  for(const video of videos){
+    const error=$('#'+video.id+'Error');
+    const reportError=()=>{error.textContent='视频暂时无法播放，请确认文件完整或使用支持 MP4 的浏览器。'};
+    video.onerror=reportError;
+    if(video.error)reportError();
+    const pauseOthers=()=>videos.forEach(other=>{if(other!==video&&!other.paused)other.pause()});
+    video.onplay=()=>{if(!video.paused)pauseOthers()};
+    const playFrom=start=>{
+      pauseOthers();
+      video.currentTime=start;
+      video.play().catch(err=>{if(err.name!=='AbortError')reportError()});
+    };
+    $('#'+video.id+'Replay').onclick=()=>playFrom(0);
+    const chapters=video.id==='v3LiveVideo'?s.liveChapters:s.chapters;
+    if(chapters){
+      const buttons=document.querySelectorAll(`#modal .v3Chapter[aria-controls="${video.id}"]`);
+      const update=()=>buttons.forEach((b,i)=>{
+        const next=chapters[i+1];
+        b.setAttribute('aria-current',String(video.currentTime>=chapters[i].start&&(!next||video.currentTime<next.start)));
+      });
+      buttons.forEach((b,i)=>b.onclick=()=>playFrom(chapters[i].start));
+      video.ontimeupdate=update;
+      update();
+    }
+  }
+}
 function openDetail(id){let s=byId.get(id);if(!s)return;cleanupDemoPlayer();cleanupVoiceExperience();cleanupSceneVoice();try{speechSynthesis.cancel()}catch{}returnFocus=document.activeElement;const ma=s.intents.length>0;
-modal(`<section class="v3Detail"><header><div><span class="v3Eyebrow">${categories.find(c=>c.id===s.category).name}</span><h2>${h(s.name)}</h2><p>${h(s.description)}</p></div>${modalCloseButton()}</header><div class="v3DetailBody"><div class="v3Media">${s.video?`<video id="v3Video" src="${s.video}" ${s.poster?`poster="${h(s.poster)}"`:""} controls playsinline preload="metadata" aria-label="${h(s.name)}原始演示视频"></video><button class="secondary" id="v3VideoReplay">重播</button><p id="v3VideoError" role="status"></p>`:`<div class="v3DemoVisual">${cardArt(s,scenes.indexOf(s))}<span>${ma?'MA 概念演示 · 视频占位':'场景介绍 · 动画演示'}</span><h3 id="v3FrameTitle">${h(s.name)}</h3><p id="v3FrameText">点击播放，了解这个场景</p><div class="v3DemoPulse"></div></div><div class="v3PlayerControls"><button id="v3Play">播放</button><input id="v3Seek" type="range" min="0" max="20" value="0" step="0.1" aria-label="演示进度"><span id="v3Time">00:00 / 00:20</span><button id="v3Replay">重播</button></div>`}</div><aside>${ma?`<h3>一次说出10个意图</h3><p class="v3Query">“${h(s.query)}”</p><ol class="v3Intents">${s.intents.map(x=>`<li>${h(x)}</li>`).join('')}</ol><p class="v3Boundary">能力介绍：识别自然表达 → 拆解任务 → 协同执行 → 偏好记忆。此处为规划展示；未接入真实 Memory、声纹或十任务连续执行引擎。</p>`:`<h3>场景体验</h3><p>${h(s.automation?.trigger||'在合适的时机，说出你的需求')}</p><ol>${(s.automation?.actions||[s.description,'理解需求并确认必要信息','按当前已接入能力提供反馈']).map(a=>`<li>${h(a)}</li>`).join('')}</ol><p class="v3Boundary">演示用于说明交互；实际车辆、外部应用及服务需相应接入。语音体验沿用原 Demo 能力。</p>`}</aside></div><footer><span>播放介绍不会开启麦克风</span><div>${s.automation?`<button class="secondary" onclick="openScene('${s.sceneId}')">配置场景</button>`:''}${id==='scene-master'?'<button class="secondary" id="v3CreateFromDetail">创建我的场景</button>':''}${id==='persona'?'<button class="secondary" id="v3RoleFromDetail">设置人设</button>':''}<button class="ghost" onclick="closeModal()">返回</button>${APP_SCENES.has(id)?'<button class="primary" id="v3AppJump">立即体验</button>':'<button class="primary" id="v3Experience">立即体验</button>'}</div></footer></section>`,'v3DetailModal');
+modal(`<section class="v3Detail">
+  <header><div><span class="v3Eyebrow">${categories.find(c=>c.id===s.category).name}</span><h2>${h(s.name)}</h2><p>${h(s.detailDescription||s.description)}</p></div>${modalCloseButton()}</header>
+  ${detailBody(s)}
+  <footer><span>${id==='find-car'?'演示不会开启麦克风或发起支付':'播放介绍不会开启麦克风'}</span><div>${s.automation?`<button class="secondary" onclick="openScene('${s.sceneId}')">配置场景</button>`:''}${id==='scene-master'?'<button class="secondary" id="v3CreateFromDetail">创建我的场景</button>':''}${id==='persona'?'<button class="secondary" id="v3RoleFromDetail">设置人设</button>':''}<button class="ghost" onclick="closeModal()">返回</button>${APP_SCENES.has(id)?'<button class="primary" id="v3AppJump">立即体验</button>':'<button class="primary" id="v3Experience">立即体验</button>'}</div></footer>
+</section>`,s.liveVideo?'v3DetailModal v3DualModal':'v3DetailModal');
 if($('#v3Experience'))$('#v3Experience').onclick=()=>{stopPlayer();try{speechSynthesis.cancel()}catch{}let valid=SKILL_TABS.some(t=>t.name===s.domain&&t.skills.includes(s.legacySkill));original.startVoice(valid?s.domain:'全局语音',valid?s.legacySkill:'Claw 全能助手')};if($('#v3AppJump'))$('#v3AppJump').onclick=()=>launchAppDemo(id);
 if($('#v3CreateFromDetail'))$('#v3CreateFromDetail').onclick=()=>{go('mine');createScene()};if($('#v3RoleFromDetail'))$('#v3RoleFromDetail').onclick=()=>{closeModal();openSettings('personal')};
-if(s.video){const v=$('#v3Video');$('#v3VideoReplay').onclick=()=>{v.currentTime=0;v.play().catch(()=>{})};v.onerror=()=>{$('#v3VideoError').textContent='视频暂时无法播放，请确认文件完整或使用支持 MP4 的浏览器。'};return}
-const phases=ma?[['识别','理解自然语言中的明确需求'],['拆解','按领域组织多个意图与依赖'],['执行','介绍协同执行与确认机制'],['记忆','展示偏好规划，不写入真实个人记忆']]:[['场景触发',s.automation?.trigger||s.description],['理解需求',s.automation?.actions[0]||'理解本次表达，明确所需能力'],['执行与确认',s.automation?.actions.slice(1).join('，')||'必要时先确认，再按可用能力处理'],['结果反馈','返回明确结果，支持取消或继续表达']];
-player={time:0,running:false,timer:null};const paint=()=>{if(!player)return;const n=Math.min(3,Math.floor(player.time/5));$('#v3FrameTitle').textContent=phases[n][0];$('#v3FrameText').textContent=phases[n][1];$('#v3Seek').value=player.time;$('#v3Time').textContent='00:'+String(Math.floor(player.time)).padStart(2,'0')+' / 00:20';$('#v3Play').textContent=player.running?'暂停':player.time>=20?'重播':'播放';$('.v3DemoVisual').classList.toggle('playing',player.running)};
+if(s.video)return bindDetailVideos(s);
+const phases=s.agents?[['听懂需求',s.query],...s.agents]:ma?[['识别','理解自然语言中的明确需求'],['拆解','按领域组织多个意图与依赖'],['执行','介绍协同执行与确认机制'],['记忆','展示偏好规划，不写入真实个人记忆']]:[['场景触发',s.automation?.trigger||s.description],['理解需求',s.automation?.actions[0]||'理解本次表达，明确所需能力'],['执行与确认',s.automation?.actions.slice(1).join('，')||'必要时先确认，再按可用能力处理'],['结果反馈','返回明确结果，支持取消或继续表达']];
+const agentRows=document.querySelectorAll('.v3AgentList li');
+player={time:0,running:false,timer:null};
+const paint=()=>{
+  if(!player)return;
+  const n=Math.min(phases.length-1,Math.floor(player.time/5));
+  if(player.phase!==n){
+    player.phase=n;
+    agentRows.forEach((li,i)=>li.setAttribute('aria-current',String(i+1===n)));
+    $('#v3FrameTitle').textContent=phases[n][0];$('#v3FrameText').textContent=phases[n][1];
+  }
+  $('#v3Seek').value=player.time;$('#v3Time').textContent='00:'+String(Math.floor(player.time)).padStart(2,'0')+' / 00:20';$('#v3Play').textContent=player.running?'暂停':player.time>=20?'重播':'播放';$('.v3DemoVisual').classList.toggle('playing',player.running)};
 const play=()=>{if(player.time>=20)player.time=0;player.running=!player.running;paint()};$('#v3Play').onclick=play;$('#v3Replay').onclick=()=>{player.time=0;player.running=true;paint()};$('#v3Seek').oninput=e=>{player.time=Number(e.target.value);paint()};player.timer=setInterval(()=>{if(player?.running){player.time=Math.min(20,player.time+.1);if(player.time===20)player.running=false;paint()}},100);
 }
 function triggerType(s){return s.triggerType||(/工作日|每天|点|早上|晚上|周末/.test(s.trigger)?'时间':/附近|到达|途经|地点/.test(s.trigger)?'地点':/上车|离车|驻车|锁车|车门/.test(s.trigger)?'车辆状态':/检测|雨|雾|温度/.test(s.trigger)?'环境感知':'其他')}
@@ -125,10 +280,22 @@ $('#v3Search').value=ui.search;$('#v3Search').addEventListener('input',e=>{ui.se
 document.querySelectorAll('[data-source3]').forEach(b=>b.onclick=()=>{ui.source=ui.source===b.dataset.source3?'':b.dataset.source3;renderManager();remember()});
 const priorToggle=toggleService;toggleService=function(id){const svc=S.services.find(x=>x.id===id);if(svc&&!svc.enabled){ui.usage=ui.usage||{};ui.usage[id]=(ui.usage[id]||0)+1;remember()}if(silentToggle){const _t=window.toast,_m=window.modal;window.toast=()=>{};window.modal=()=>{};try{priorToggle(id)}finally{window.toast=_t;window.modal=_m}if(typeof hideModalV11==='function')hideModalV11()}else priorToggle(id);renderManager()};
 renderHome=function(){original.home()};renderServices=function(){original.services();renderManager()};
-function setPaused(){if(ui.paused)document.getAnimations().forEach(a=>a.pause());else document.getAnimations().forEach(a=>a.play());document.body.classList.toggle('v3Paused',ui.paused);$('#v3Pause').textContent=ui.paused?'继续动效':'暂停动效';$('#v3Pause').setAttribute('aria-pressed',String(ui.paused));remember()};$('#v3Pause').onclick=()=>{ui.paused=!ui.paused;setPaused()};
+function setPaused(){cancelGreeting();if(ui.paused)document.getAnimations().forEach(a=>a.pause());else document.getAnimations().forEach(a=>a.play());document.body.classList.toggle('v3Paused',ui.paused);$('#v3Pause').textContent=ui.paused?'继续动效':'暂停动效';$('#v3Pause').setAttribute('aria-pressed',String(ui.paused));remember()};$('#v3Pause').onclick=()=>{ui.paused=!ui.paused;setPaused()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modalWrap').classList.contains('open'))closeModal()});
 const priorSave=save;save=function(){S.services.forEach(s=>s.sceneId=s.id);priorSave()};
 const priorLogout=logoutFlow;logoutFlow=function(){priorLogout();const action=window._confirm;if(action)window._confirm=()=>{action();go('discover')}};
 window.ICAR_V3={openDetail,go,renderManager,catalog:ICAR_CATALOG};
+// Open the requested catalog detail without starting playback or microphone capture.
+const linkedScene=byId.get(new URLSearchParams(location.search).get('scene'));
+if(linkedScene){
+  ui.page='discover';
+  ui.category=linkedScene.category;
+  if(ui.category==='smart' && scenes.filter(s=>s.category==='smart').indexOf(linkedScene)>=smartPreviewCount)ui.more=true;
+}
 renderDiscover();renderAll();setPaused();go(['discover','mine','settings'].includes(ui.page)?ui.page:'discover');
+if(linkedScene){
+  const card=$('[data-scene3="'+linkedScene.sceneId+'"]');
+  card?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+  openDetail(linkedScene.sceneId);
+}
 })();
