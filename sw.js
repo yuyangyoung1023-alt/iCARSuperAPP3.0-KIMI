@@ -1,6 +1,6 @@
 const CACHE_PREFIX='icar-claw-v3-';
-const CACHE='icar-claw-v3-20261223-agent8';
-const ASSETS=["./", "./index.html", "./manifest.webmanifest", "./assets/icon.svg", "./assets/home-motion.css?v=14.8", "./assets/home-motion.js?v=14.8", "./assets/v3.css", "./assets/v3-polish.css?v=3.6", "./assets/v3.js?v=agent8", "./assets/scenes-v3.js?v=agent8", "./assets/brand/v25-cutout.png", "./assets/brand/pavilion-min.png", "./assets/brand/卡基狗.png"];
+const CACHE='icar-claw-v3-guanjia1';
+const ASSETS=["./", "./index.html", "./manifest.webmanifest?v=guanjia1", "./assets/icon.svg", "./assets/home-motion.css?v=14.8", "./assets/home-motion.js?v=14.8", "./assets/v3.css", "./assets/discover.css?v=dazi2", "./assets/v3-polish.css?v=3.6", "./assets/v3.js?v=guanjia1", "./assets/scenes-v3.js?v=dazi2", "./assets/brand/v25-cutout.png", "./assets/brand/pavilion-min.png", "./assets/brand/卡基狗.png"];
 const APP_URLS=new Set(ASSETS.map(path=>new URL(path,self.registration.scope).href));
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll([...APP_URLS].map(url=>new Request(url,{cache:'no-cache'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith(CACHE_PREFIX)&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));

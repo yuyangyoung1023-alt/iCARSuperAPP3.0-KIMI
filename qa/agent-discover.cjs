@@ -28,11 +28,12 @@ const preview = process.env.PREVIEW_DIR;
     const motion = () => p.evaluate(()=>['.v25Lamp','.corgiHead'].map(selector=>
       document.querySelector(selector).getAnimations().length));
     await p.goto(base);
-    await p.waitForFunction(()=>document.querySelectorAll('.v3Card').length===5);
-    assert.equal(await p.locator('.brand').innerText(),'iCAR Agent');
+    await p.waitForFunction(()=>document.querySelectorAll('.v3Card').length===16);
+    assert.equal(await p.locator('.brand').innerText(),'iCAR 智能管家');
+    assert.equal(await p.title(),'iCAR 智能管家 · 超级 APP');
     const first = ['find-car','sentry-plus','ma-car','distributed-agents','app-master'];
-    assert.deepEqual(await cards(),first);
-    assert.equal(await p.locator('#v3More').innerText(),'查看更多 · 11');
+    assert.deepEqual((await cards()).slice(0,5),first);
+    assert.equal(await p.locator('#v3More,[data-slide]').count(),0);
     await p.waitForTimeout(950);
     await snap('home');
     for(const [width,height] of [[1280,720],[1600,900],[1920,1080],[1512,982],[2560,1080]]) {
@@ -44,7 +45,8 @@ const preview = process.env.PREVIEW_DIR;
         return [car.width<200, Math.abs(car.height/ car.width - 470/825)>.01,
           car.y<0, car.right>innerWidth, dog.right>innerWidth, Math.abs(dog.bottom-rect('.dogPedestal').top-rect('.dogPedestal').height/2)>2,
           Math.abs(car.left-lamps.left)>1, Math.abs(car.bottom-lamps.bottom)>1,
-          cards.some(c=>c.scrollHeight>c.clientHeight+2 || c.getBoundingClientRect().bottom>innerHeight)];
+          cards.some(c=>c.scrollHeight>c.clientHeight+2 || c.getBoundingClientRect().right>innerWidth+1),
+          cards[0].getBoundingClientRect().top>=innerHeight,rect('.v3Card:last-child').bottom<=innerHeight];
       });
       assert.ok(!misaligned.some(Boolean),width+' layout '+JSON.stringify(misaligned));
       if(width===1600)await snap('wide');
@@ -68,7 +70,6 @@ const preview = process.env.PREVIEW_DIR;
     await p.locator('.v3DogButton').press('Enter');
     assert.deepEqual(await motion(),[0,0]);
     await p.emulateMedia({reducedMotion:'no-preference'});
-    await p.locator('#v3More').click();
     const ids=[];
     for (const [category,count] of Object.entries({smart:16,fun:8,car:5,travel:5,life:5,entertainment:3})){
       await select(category);
@@ -80,19 +81,26 @@ const preview = process.env.PREVIEW_DIR;
       ids.push(...visible);
       const titles=await p.locator('.v3Card h3').allTextContents();
       assert.ok(titles.every(s=>!/[（(]MA[）)]/.test(s)));
-      await p.locator('.v3Card img').evaluateAll(imgs=>Promise.all(imgs.map(i=>i.decode())));
+      // Wait for the actual lazy source assignment before decoding the card.
+      for(const img of await p.locator('.v3Card img').elementHandles()){
+        if(!await img.getAttribute('src')){
+          await img.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+        }
+        await p.waitForFunction(el=>el.hasAttribute('src')&&el.complete,img);
+        await img.evaluate(el=>el.decode());
+      }
+      await p.locator('.v3Discover').evaluate(e=>e.scrollTop=0);
     }
     assert.equal(new Set(ids).size,42);
     assert.ok(!ids.includes('parking-pay'));
     await select('smart');
-    await p.locator('#v3More').click();
     for(const id of ids){
       await p.evaluate(id=>ICAR_V3.openDetail(id),id);
       assert.equal(await p.locator('.v3Detail').count(),1);
       if(id.startsWith('ma-')){
         const isCar=id==='ma-car';
         assert.equal(await p.locator('.v3Intents li').count(),isCar?8:10);
-        assert.equal(await p.locator('.v3Detail aside h3').textContent(),isCar?'一次说出N个意图':'一次说出10个意图');
+        assert.equal(await p.locator('.v3Detail aside h3').textContent(),isCar?'一次说出N个意图':'可以怎么说？');
       }
       await p.evaluate(()=>closeModal());
     }

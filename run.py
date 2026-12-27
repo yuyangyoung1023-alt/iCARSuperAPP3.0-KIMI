@@ -11,7 +11,7 @@ from range_server import serve
 
 server = serve(root, host='127.0.0.1', port=8767)
 url = 'http://127.0.0.1:%d/' % server.server_port
-print('iCAR Claw超级APP3.0：' + url, flush=True)
+print('iCAR 智能管家 · 超级 APP：' + url, flush=True)
 print('保持此窗口打开。按 Control+C 停止服务。', flush=True)
 webbrowser.open(url)
 try:

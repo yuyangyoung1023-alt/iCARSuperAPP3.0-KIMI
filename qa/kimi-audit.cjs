@@ -16,8 +16,8 @@ const car=await p.evaluate(()=>{const img=document.querySelector('.v25');const r
 console.log('CAR:',JSON.stringify(car,null,1));
 // each category
 for(const c of ['fun','car','travel','life','entertainment']){await p.locator(`[data-category3="${c}"]`).click();await p.waitForTimeout(900);await p.screenshot({path:join(OUT,`discover-${c}.png`)})}
-// smart expanded
-await p.locator('[data-category3="smart"]').click();await p.waitForTimeout(600);await p.locator('#v3More').click();await p.waitForTimeout(700);await p.screenshot({path:join(OUT,'discover-smart-more.png')});
+// smart list, last row
+await p.locator('[data-category3="smart"]').click();await p.waitForTimeout(600);await p.locator('.v3Discover').evaluate(e=>e.scrollTop=e.scrollHeight);await p.waitForTimeout(700);await p.screenshot({path:join(OUT,'discover-smart-more.png')});
 // mine
 await p.evaluate(()=>ICAR_V3.go('mine'));await p.waitForTimeout(900);await p.screenshot({path:join(OUT,'mine.png',)});
 // settings

@@ -1,7 +1,7 @@
 {
-  "name": "iCAR Claw超级APP3.0",
-  "short_name": "iCAR Claw 3.0",
-  "description": "iCAR Claw 车内 Master Agent 语音交互体验 Demo",
+  "name": "iCAR 智能管家 · 超级 APP",
+  "short_name": "iCAR 智能管家",
+  "description": "iCAR 智能管家车载语音交互体验 Demo",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -19,13 +19,13 @@ for(const c of ['smart','fun','car','travel','life','entertainment']){
   await checkImgs('discover-'+c);
   await p.screenshot({path:join(OUT,'final-'+c+'.png')});
 }
-// smart expanded
+// smart list, last row
 await p.locator('[data-category3="smart"]').click();await p.waitForTimeout(500);
-await p.locator('#v3More').click();await p.waitForTimeout(900);
+await p.locator('.v3Discover').evaluate(e=>e.scrollTop=e.scrollHeight);await p.waitForTimeout(900);
 await checkImgs('smart-more');
 await p.screenshot({path:join(OUT,'final-smart-more.png')});
 // detail modal (MA card) + video card
-await p.locator('#v3More').click();
+await p.locator('.v3Discover').evaluate(e=>e.scrollTop=0);
 await p.locator('[data-scene3="ma-car"]').click();await p.waitForTimeout(800);
 await checkImgs('detail-ma-car');
 await p.screenshot({path:join(OUT,'final-detail-ma.png')});

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iCAR 智能管家 · V25 封面对照</title>
+<style>
+  :root{color-scheme:dark;font:16px system-ui,"PingFang SC",sans-serif;background:#08121e;color:#f2f7ff}
+  body{max-width:1680px;margin:auto;padding:clamp(14px,3.2vw,56px)}
+  header,nav,figcaption{display:flex;align-items:center;justify-content:space-between;gap:14px}
+  header{padding-bottom:18px;border-bottom:1px solid #304152}
+  header b{letter-spacing:.04em}
+  a,small{color:#9bd4ff;font-size:14px;text-decoration:none}
+  a:hover{text-decoration:underline}
+  h1{font-size:clamp(21px,2.3vw,32px);margin:0;font-weight:600}
+  nav{margin:clamp(18px,3vw,46px) 0 20px;flex-wrap:wrap}
+  .controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  button,select{height:42px;background:#16293b;color:inherit;font:inherit;border:1px solid #38526b;border-radius:10px;padding:0 12px;cursor:pointer}
+  button:hover,select:hover{background:#233c51}
+  button{font-size:19px}
+  main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,30px)}
+  figure{margin:0}
+  figcaption{font-size:15px;margin:0 0 10px;color:#c7d9eb}
+  img{width:100%;aspect-ratio:1.9;object-fit:contain;display:block;background:#0e1d2c;border-radius:12px}
+  figure a{display:block}
+  footer{font-size:13px;color:#91a9bd;margin-top:18px}
+  @media(max-width:850px){main{grid-template-columns:1fr}nav{gap:12px}button,select{font-size:14px;padding:0 9px}header b{font-size:14px}}
+</style>
+<header><b>iCAR 智能管家 · 封面对照</b><a href="../../">打开 Demo ↗</a></header>
+<nav>
+  <h1 aria-live="polite"></h1>
+  <div class="controls">
+    <button id="back" aria-label="上一张">←</button>
+    <select aria-label="选择场景"></select>
+    <button id="next" aria-label="下一张">→</button>
+  </div>
+</nav>
+<main>
+  <figure><figcaption>原始构图</figcaption><a target="_blank" rel="noopener"><img></a></figure>
+  <figure><figcaption>新版封面 <small>iCAR V25</small></figcaption><a target="_blank" rel="noopener"><img></a></figure>
+</main>
+<footer>用左右方向键切换场景，点击图片查看原尺寸。</footer>
+<script src="../../assets/scenes-v3.js?v=dazi2"></script>
+<script>
+  const list=ICAR_CATALOG.scenes.filter(s=>s.cover.startsWith('assets/covers/v25-'));
+  const select=document.querySelector('select');
+  list.forEach((s,i)=>select.add(new Option(String(i+1).padStart(2,'0')+'　'+s.name,s.sceneId)));
+  function show(){
+    const index=Math.max(0,list.findIndex(s=>s.sceneId===location.hash.slice(1)));
+    const scene=list[index];
+    select.selectedIndex=index;
+    document.querySelector('h1').textContent=scene.name+'　'+(index+1)+' / '+list.length;
+    const urls=['../../'+scene.cover.replace('/v25-','/'),'../../'+scene.cover+'?v=scene2'];
+    document.querySelectorAll('figure img').forEach((img,i)=>{
+      img.alt=scene.name+(i?' V25 新版封面':'原始构图');
+      img.parentElement.href=img.src=urls[i];
+    });
+  }
+  function move(by){location.hash=list[(select.selectedIndex+by+list.length)%list.length].sceneId}
+  document.querySelector('#back').onclick=()=>move(-1);
+  document.querySelector('#next').onclick=()=>move(1);
+  select.onchange=()=>location.hash=select.value;
+  addEventListener('keydown',e=>{
+    if(e.target===select||e.altKey||e.ctrlKey||e.metaKey)return;
+    if(e.key==='ArrowLeft')move(-1);
+    if(e.key==='ArrowRight')move(1);
+  });
+  addEventListener('hashchange',show);
+  show();
+</script>
+</html>
