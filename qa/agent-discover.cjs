@@ -104,6 +104,7 @@ const preview = process.env.PREVIEW_DIR;
       }
       await p.evaluate(()=>closeModal());
     }
+    const videoURL=name=>'assets/videos/'+name+'.mp4?v=fast2';
     const video=p.locator('#v3Video');
     const pair=p.locator('.v3VideoPair video');
     const live=p.locator('#v3LiveVideo');
@@ -111,16 +112,24 @@ const preview = process.env.PREVIEW_DIR;
       'find-car':{intro:'find-car-parking',real:'find-car-parking-live',durations:[50.144,330.095],widths:[854,1280]},
       'sentry-plus':{intro:'哨兵PLUS',real:'sentry-plus-live',durations:[24.54,26.2],widths:[1344,1280]}
     };
+    const checkPlaying=async (id,index)=>{
+      const {durations,widths}=pairCases[id];
+      const v=pair.nth(index);
+      assert.ok(await v.evaluate((el,{duration,width})=>el.readyState>=1 &&
+        Math.abs(el.duration-duration)<0.08 && el.videoWidth===width,
+        {duration:durations[index],width:widths[index]}));
+      assert.ok(await pair.nth(1-index).evaluate(el=>el.paused && el.networkState!==el.NETWORK_LOADING),
+        'The other video should not keep downloading');
+    };
     const checkPair=async id=>{
-      const {intro,real,durations,widths}=pairCases[id];
+      const {intro,real}=pairCases[id];
       await live.waitFor();
       assert.deepEqual(await pair.evaluateAll(items=>items.map(v=>v.getAttribute('src'))),
-        [intro,real].map(name=>'assets/videos/'+name+'.mp4'));
+        [intro,real].map(videoURL));
       assert.equal(await live.getAttribute('poster'),'assets/covers/'+real+'.jpg');
       assert.deepEqual(await p.locator('.v3PanelTitle h3').allTextContents(),['功能介绍','实车演示']);
-      await p.waitForFunction(()=>[...document.querySelectorAll('.v3VideoPair video')].every(v=>v.readyState>=1));
-      assert.ok(await pair.evaluateAll((items,{durations,widths})=>items.every((v,i)=>v.controls && v.paused &&
-        Math.abs(v.duration-durations[i])<0.08 && v.videoWidth===widths[i]),{durations,widths}));
+      assert.ok(await pair.evaluateAll(items=>items.every(v=>v.controls && v.paused &&
+        v.preload==='none' && v.readyState===0)));
     };
     for(const id of Object.keys(pairCases)){
       await clickCard(id);
@@ -173,8 +182,10 @@ const preview = process.env.PREVIEW_DIR;
       }
       await video.evaluate(v=>v.play());
       await p.waitForFunction(()=>document.querySelector('#v3Video').currentTime>.2);
+      await checkPlaying(id,0);
       await live.evaluate(v=>{v.currentTime=12;return v.play()});
       await p.waitForFunction(()=>document.querySelector('#v3LiveVideo').currentTime>12.2);
+      await checkPlaying(id,1);
       assert.ok(await video.evaluate(v=>v.paused));
       await p.locator('#v3VideoReplay').click();
       assert.ok(await live.evaluate(v=>v.paused && v.currentTime>=12));
@@ -195,12 +206,12 @@ const preview = process.env.PREVIEW_DIR;
       const playing=await live.elementHandle();
       await live.evaluate(v=>v.play());
       await close();
-      assert.ok(await playing.evaluate(v=>v.paused));
+      assert.ok(await playing.evaluate(v=>v.paused && !v.hasAttribute('src')));
       await playing.dispose();
       assert.equal(await p.evaluate(()=>window.micCount),0);
     }
     const checkVideo = async (id,duration,seek,snapshot,width=1920,height=1080) => {
-      assert.equal(await video.getAttribute('src'),'assets/videos/'+id+'.mp4');
+      assert.equal(await video.getAttribute('src'),videoURL(id));
       assert.equal(await video.getAttribute('poster'),'assets/covers/'+id+'-poster.jpg');
       assert.equal(await p.locator('#v3Play').count(),0);
       assert.ok(await p.locator('#v3Experience').isVisible());
@@ -273,7 +284,7 @@ const preview = process.env.PREVIEW_DIR;
       const response=await p.goto(base+'?scene='+id);
       assert.ok(response.fromServiceWorker());
       await video.waitFor();
-      assert.equal(await video.getAttribute('src'),'assets/videos/'+id+'.mp4');
+      assert.equal(await video.getAttribute('src'),videoURL(id));
       assert.equal(await p.locator('.v3Query').innerText(),query);
       assert.equal(await p.locator('#v3Play').count(),0);
       assert.equal(await p.evaluate(()=>window.micCount),0);
@@ -281,7 +292,7 @@ const preview = process.env.PREVIEW_DIR;
       assert.equal(p.url(),base);
       await p.reload();
       await clickCard(id);
-      assert.equal(await video.getAttribute('src'),'assets/videos/'+id+'.mp4');
+      assert.equal(await video.getAttribute('src'),videoURL(id));
       await close();
     }
     assert.deepEqual(errors,[]);

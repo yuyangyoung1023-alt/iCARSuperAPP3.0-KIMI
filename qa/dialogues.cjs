@@ -24,10 +24,24 @@ const base='http://127.0.0.1:7100/';
     const ids=await p.evaluate(()=>ICAR_CATALOG.scenes.filter(s=>s.example).map(s=>s.sceneId));
     assert.equal(ids.length,36);
     await p.evaluate(()=>ICAR_V3.openDetail('manual'));
-    assert.equal(await p.locator('#modal audio,#modal video').count(),0);
-    await p.locator('#v3Play').click();
-    await p.waitForFunction(()=>Number(document.querySelector('#v3Seek').value)>0);
+    const manual=p.locator('#v3Video');
+    assert.equal(await p.locator('#modal audio,#v3Play').count(),0);
+    assert.equal(await manual.getAttribute('src'),'assets/videos/manual.mp4?v=fast2');
+    assert.equal(await manual.getAttribute('poster'),'assets/covers/manual-poster.jpg');
+    assert.equal(await p.locator('.v3Detail aside h3').innerText(),'可以怎么说？');
+    assert.equal(await p.locator('.v3Query').innerText(),'“中控屏有哪些功能”');
+    assert.match(await p.locator('.replyExample p').innerText(),/3D 车模/);
+    assert.equal(await p.locator('.followExample p').innerText(),'“如何自定义中控屏界面？”');
+    await p.waitForFunction(()=>document.querySelector('#v3Video')?.readyState>=1);
+    assert.ok(await manual.evaluate(v=>v.paused&&v.controls&&v.videoWidth===1920&&Math.abs(v.duration-64.067)<.1));
+    await manual.evaluate(v=>{v.muted=true;v.currentTime=35;return v.play()});
+    await p.waitForFunction(()=>document.querySelector('#v3Video').currentTime>35.1);
+    await p.locator('#v3VideoReplay').click();
+    await p.waitForFunction(()=>{const v=document.querySelector('#v3Video');return !v.paused&&v.currentTime<2});
+    const playing=await manual.elementHandle();
     await p.evaluate(()=>closeModal());
+    assert.ok(await playing.evaluate(v=>v.paused));
+    await playing.dispose();
     const counts={};
     for(const id of ids){
       const scene=await p.evaluate(id=>{
@@ -67,7 +81,7 @@ const base='http://127.0.0.1:7100/';
     const layouts=[[320,568],[390,844],[768,1024],[844,390],[1280,720],[1600,900],[1920,1080]];
     for(const [width,height] of layouts){
       await p.setViewportSize({width,height});
-      for(const id of ['fortune','ma-travel','chat','ma-life']){
+      for(const id of ['manual','fortune','ma-travel','chat','ma-life']){
         const issues=await p.evaluate(id=>{
           ICAR_V3.openDetail(id);
           const bad=[...document.querySelectorAll('.v3DetailModal,.v3Detail,.exampleBody,.exampleBody aside,.v3PlayerControls,.dialogueStage,.v3Detail footer')].filter(el=>el.scrollWidth>el.clientWidth+1).map(el=>el.className);
@@ -87,6 +101,6 @@ const base='http://127.0.0.1:7100/';
     }
     assert.deepEqual(errors,[]);
     assert.equal(await p.evaluate(()=>window.micCount),0);
-    console.log('PASS: 36 audio demos, original silent manual, captions, 7 sizes, playback controls, no mic');
+    console.log('PASS: 36 audio demos, manual video and query, captions, 7 sizes, playback controls, no mic');
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

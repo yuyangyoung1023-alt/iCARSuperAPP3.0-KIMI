@@ -66,6 +66,7 @@ openSettings=function(p){if(p==='services'){go('mine');return}ui.settings=p||'vo
 goHome=()=>go('discover');showPage=function(p){if(p==='services'){go('mine');return}displaySettings(p);if(['memory','personal','voice','privacy'].includes(p)){ui.settings=p;remember()}};
 nav.onclick=e=>{let b=e.target.closest('[data-page3]');if(b)go(b.dataset.page3)};
 function coverSrc(path){return h(path.startsWith('assets/covers/v25-')?path+'?v=scene2':path)}
+function videoSrc(path){return h(path+'?v=fast2')}
 function cardArt(s,lazy=false){return `<img class="sceneCover" ${lazy?'data-cover':'src'}="${coverSrc(s.cover)}" alt="${h(s.name)}场景封面" decoding="async">`}
 function managedCover(s){const exact=byId.get(s.sceneId)||byId.get(s.id);if(exact)return exact.cover;const text=[s.name,s.trigger,...s.actions].join(' ');const file=/雨|雾|视野/.test(text)?'visibility':/儿童|孩子/.test(text)?'child':/宠物/.test(text)?'pet':/音乐|播放|音量/.test(text)?'audio':/导航|公司|出发|到达/.test(text)?'v25-commute':/空调|座椅|午休/.test(text)?'v25-welcome':'scene-master';return 'assets/covers/'+file+'.webp';}
 const discover=$('.v3Discover');
@@ -91,12 +92,11 @@ ov.innerHTML=`<div class="v3AppBoot"><img src="${coverSrc(sc.cover)}" alt=""><h2
 document.body.append(ov);
 ov._timer=setTimeout(()=>{ov.classList.add('ready');ov.innerHTML=`<div class="v3AppScreen"><header><img src="${coverSrc(sc.cover)}" alt=""><b>${h(sc.name)}</b><span>独立 APP · 演示示意</span><button onclick="this.closest('.v3AppLaunch').remove()">关闭</button></header><div class="v3AppBody"><img class="v3AppHero" src="${coverSrc(sc.cover)}" alt="${h(sc.name)} APP 界面示意"><div class="v3AppCopy"><h3>${h(sc.name)}</h3><p>${h(sc.description)}</p><small>此处为跳转到独立 APP 的演示界面，正式版本将在此打开对应 APP。</small></div></div></div>`},1500);
 ov.onclick=e=>{if(e.target===ov){clearTimeout(ov._timer);ov.remove()}}};
-window.openIntroVideo=function(){modal(`${modalCloseButton()}<div class="v3Intro"><span class="v3Eyebrow">iCAR 智能管家 · FULL INTRODUCTION</span><h2>完整介绍</h2><p class="sub">看看 iCAR 智能管家能为你做什么</p><div class="v3IntroStage"><video id="v3IntroVideo" controls playsinline preload="auto" src="assets/videos/intro.mp4"></video><div class="v3IntroEmpty" id="v3IntroEmpty" hidden><span class="v3IntroPlay">▶</span><b>完整介绍视频</b><span>视频接入中，后续在此播放</span></div></div></div>`,'v3IntroModal');
+window.openIntroVideo=function(){modal(`${modalCloseButton()}<div class="v3Intro"><span class="v3Eyebrow">iCAR 智能管家 · FULL INTRODUCTION</span><h2>完整介绍</h2><p class="sub">看看 iCAR 智能管家能为你做什么</p><div class="v3IntroStage"><video id="v3IntroVideo" controls playsinline preload="auto" src="${videoSrc('assets/videos/intro.mp4')}"></video><div class="v3IntroEmpty" id="v3IntroEmpty" hidden><span class="v3IntroPlay">▶</span><b>完整介绍视频</b><span>视频接入中，后续在此播放</span></div></div></div>`,'v3IntroModal');
 const v=document.getElementById('v3IntroVideo'),empty=document.getElementById('v3IntroEmpty');
 const showEmpty=()=>{v.hidden=true;empty.hidden=false};
 v.addEventListener('error',showEmpty);v.addEventListener('loadeddata',()=>{v.hidden=false;empty.hidden=true});
-if(v.error||!v.currentSrc)showEmpty()};
-const priorCloseModal=closeModal;closeModal=function(){const v=document.getElementById('v3IntroVideo');if(v){try{v.pause()}catch{}}priorCloseModal()};
+if(v.error)showEmpty()};
 // Keep the tires and paws planted. Only the light beams and the dog's head respond.
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 const showroom=$('.v3Showroom');
@@ -156,7 +156,17 @@ $('.v3Categories').onclick=e=>{
   remember();
 };
 $('#v3Cards').onclick=e=>{const b=e.target.closest('[data-scene3]');if(b)openDetail(b.dataset.scene3)};
-function stopPlayer(){if(player){player();player=null}document.querySelectorAll('#modal video').forEach(v=>v.pause())}
+// Pausing alone leaves HTTP range requests running after the modal is removed.
+function stopPlayer(dispose=false){
+  if(player){player();player=null}
+  document.querySelectorAll('#modal video').forEach(v=>{
+    v.pause();
+    if(dispose){
+      v.removeAttribute('src');
+      v.load();
+    }
+  });
+}
 closeModal=function(){
   if($('#modal .v3Detail') && location.protocol!=='file:'){
     const url=new URL(location.href);
@@ -165,9 +175,9 @@ closeModal=function(){
       history.replaceState(history.state,'',url);
     }
   }
-  stopPlayer();original.close();if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});returnFocus=null
+  stopPlayer(true);original.close();if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});returnFocus=null
 };
-modal=function(html,cls){stopPlayer();original.modal(html,cls)};
+modal=function(html,cls){stopPlayer(true);original.modal(html,cls)};
 function chapterButtons(chapters,videoId){
   return chapters.map((chapter,i)=>{
     const time=[chapter.start/60,chapter.start%60].map(n=>String(Math.floor(n)).padStart(2,'0')).join(':');
@@ -177,7 +187,7 @@ function chapterButtons(chapters,videoId){
   }).join('');
 }
 function detailNotes(s){
-  if(s.example)return exampleNotes(s);
+  if(s.example||s.answer)return exampleNotes(s);
   if(s.agents){
     return `<h3>任务拆解，分步执行</h3>
       <p class="v3Query">${h(s.query)}</p>
@@ -211,7 +221,8 @@ function videoPanel(s,live=false){
   const title=live?'实车演示':'功能介绍';
   const src=live?s.liveVideo:s.video,poster=live?s.livePoster:s.poster;
   const label=s.name+(live?'实车演示视频':'原始演示视频');
-  const video=`<video id="${id}" src="${h(src)}" ${poster?`poster="${coverSrc(poster)}"`:''} controls playsinline preload="metadata" aria-label="${h(label)}"></video>`;
+  const preload=s.liveVideo?'none':'metadata';
+  const video=`<video id="${id}" src="${videoSrc(src)}" ${poster?`poster="${coverSrc(poster)}"`:''} controls playsinline preload="${preload}" aria-label="${h(label)}"></video>`;
   const replay=`<button class="secondary" id="${id}Replay" aria-controls="${id}" ${s.liveVideo?`aria-label="重播${title}"`:''}>重播</button>`;
   const controls=s.liveVideo?`<div class="v3PanelTitle"><h3>${title}</h3>${replay}</div>${video}`:video+replay;
   const chapters=live?s.liveChapters:s.chapters;
@@ -219,13 +230,16 @@ function videoPanel(s,live=false){
     ?`<div class="v3ChapterBar" role="group" aria-label="${title}章节">${chapterButtons(chapters,id)}</div>`:'';
   return `<div class="v3Media">${controls}${shortcuts}<p class="v3VideoError" id="${id}Error" role="status"></p></div>`;
 }
-// The transcript and media share one clock. Opening a detail stays silent.
+// A filmed demonstration can use the same sidebar without loading a second soundtrack.
 function exampleNotes(s){
-  const {lines}=s.example;
+  const lines=s.example?.lines;
+  const query=lines?.[0][2]??s.query;
+  const answer=lines?.[1][2]??s.answer;
+  const followUp=lines?.[2]?.[2]??s.followUp;
   return `<h3>可以怎么说？</h3>
-    <p class="v3Query">“${h(lines[0][2])}”</p>
-    <div class="replyExample"><strong>智能管家怎么答</strong><p>${h(lines[1][2])}</p></div>
-    ${lines[2]?`<div class="followExample"><strong>还可以追问</strong><p>“${h(lines[2][2])}”</p></div>`:''}
+    <p class="v3Query">“${h(query)}”</p>
+    <div class="replyExample"><strong>智能管家怎么答</strong><p>${h(answer)}</p></div>
+    ${followUp?`<div class="followExample"><strong>还可以追问</strong><p>“${h(followUp)}”</p></div>`:''}
     ${s.intents.length?`<details class="moreIntents"><summary>展开原来的 ${s.intents.length} 项完整指令</summary><p>${h(s.query)}</p><ol class="v3Intents">${s.intents.map(x=>`<li>${h(x)}</li>`).join('')}</ol></details>`:''}
     ${s.sceneId==='fortune'?'<p class="v3Boundary">星座解读仅供娱乐。</p>':''}`;
 }
@@ -301,7 +315,7 @@ function bindDialogue(s){
   };
   paint();
 }
-// Keep the original silent walkthrough for the owner’s manual.
+// Fallback for scenes with no video or recorded dialogue.
 function silentPanel(s){
   return `<div class="v3Media"><div class="v3DemoVisual">${cardArt(s)}
     <span>场景介绍 · 动画演示</span><h3 id="v3FrameTitle">${h(s.name)}</h3>
@@ -347,7 +361,7 @@ function detailBody(s){
     </div>`;
   }
   const media=s.video?videoPanel(s):s.example?dialoguePanel(s):silentPanel(s);
-  return `<div class="v3DetailBody${s.example?' exampleBody':''}">${media}<aside>${detailNotes(s)}</aside></div>`;
+  return `<div class="v3DetailBody${s.example||s.answer?' exampleBody':''}">${media}<aside>${detailNotes(s)}</aside></div>`;
 }
 function bindDetailVideos(s){
   const videos=document.querySelectorAll('#modal .v3Media video');
@@ -356,7 +370,18 @@ function bindDetailVideos(s){
     const reportError=()=>{error.textContent='视频暂时无法播放，请确认文件完整或使用支持 MP4 的浏览器。'};
     video.onerror=reportError;
     if(video.error)reportError();
-    const pauseOthers=()=>videos.forEach(other=>{if(other!==video&&!other.paused)other.pause()});
+    const pauseOthers=()=>videos.forEach(other=>{
+      if(other===video)return;
+      other.pause();
+      if(other.networkState===other.NETWORK_LOADING){
+        // Reset via src so the browser honors preload="none". Calling load() here would fetch again.
+        const time=other.currentTime;
+        const src=other.getAttribute('src');
+        other.removeAttribute('src');
+        other.setAttribute('src',src);
+        other.currentTime=time;
+      }
+    });
     video.onplay=()=>{if(!video.paused)pauseOthers()};
     const playFrom=start=>{
       pauseOthers();

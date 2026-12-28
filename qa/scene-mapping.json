@@ -969,8 +969,11 @@
       "domain": "车辆知识问答",
       "legacySkill": "车辆知识问答",
       "icon": "book",
-      "video": "",
-      "poster": "assets/covers/cabin.webp",
+      "video": "assets/videos/manual.mp4",
+      "poster": "assets/covers/manual-poster.jpg",
+      "query": "中控屏有哪些功能",
+      "answer": "你可以在状态栏查看车辆消息，通过 3D 车模快捷控车，在工具栏调节空调、座椅和多媒体。你还可以自定义车模外观和背景，点按卡片直接打开常用应用。",
+      "followUp": "如何自定义中控屏界面？",
       "intents": [],
       "cover": "assets/covers/manual.webp"
     },
